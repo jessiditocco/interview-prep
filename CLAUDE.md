@@ -1,0 +1,76 @@
+# CLAUDE.md
+
+Personal software engineering interview prep knowledge base. Built up step by step — only add what's asked for.
+
+## Layout
+
+- `coding-guides/` — Markdown concept guides (Big O, data structures, patterns).
+- `coding-solutions/` — Python solutions to coding problems.
+- `system-design/` — Markdown system design notes.
+
+## General conventions
+
+- Keep everything lightweight. Guides and system design notes are Markdown only.
+- Code examples and solutions are in Python.
+- Don't overwrite or restructure existing files unless explicitly asked.
+- When adding a new guide or solution, add a link to it in `README.md`.
+
+## Coding guides (`coding-guides/`)
+
+- One topic per file, kebab-case filename (e.g. `big-o-notation.md`).
+- Approachable tone: plain-English explanation first, then short Python examples.
+- Prefer tables and short bullet lists over long prose. End with a quick-reference cheat sheet when it helps.
+
+## Coding solutions (`coding-solutions/`)
+
+Workflow:
+
+1. The user attempts the problem themselves first. Don't write or suggest a full solution unless asked — hints only if requested.
+2. Once they're done, store *their* solution in a clean format. Preserve their approach and logic; tidy naming, formatting, and structure only. Point out bugs rather than silently rewriting the approach.
+
+File format:
+
+- Filename: snake_case problem name so it's importable, e.g. `two_sum.py`.
+- Every file starts with a module docstring containing:
+  - **Problem** — short problem statement (and source/link if known).
+  - **Approach** — a few lines on the idea / pattern used.
+  - **Time complexity** — Big O with a one-line justification.
+  - **Space complexity** — Big O with a one-line justification (note whether output space is counted).
+  - **Gotchas** — edge cases, off-by-ones, pitfalls.
+  - Optionally: alternative approaches and their complexity.
+- Use type hints and a small `if __name__ == "__main__":` block with a few example asserts.
+
+Template:
+
+```python
+"""
+Problem: <name>
+<one or two sentence statement>
+
+Approach:
+    <pattern / key idea>
+
+Time:  O(?) — <why>
+Space: O(?) — <why>
+
+Gotchas:
+    - <edge case>
+
+Alternatives:
+    - <approach> — O(?) time, O(?) space
+"""
+
+
+def solution(...) -> ...:
+    ...
+
+
+if __name__ == "__main__":
+    assert solution(...) == ...
+    print("All tests passed")
+```
+
+## System design (`system-design/`)
+
+- Markdown only, one topic per file, kebab-case filenames.
+- Keep notes skimmable: headings, bullets, tables, simple ASCII diagrams.
