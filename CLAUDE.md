@@ -20,6 +20,7 @@ Personal software engineering interview prep knowledge base. Built up step by st
 - One topic per file, kebab-case filename (e.g. `big-o-notation.md`).
 - Approachable tone: plain-English explanation first, then short Python examples.
 - Prefer tables and short bullet lists over long prose. End with a quick-reference cheat sheet when it helps.
+- Add link to the question on NeetCode or whatever platform. Prompt me if I don't provide it.
 
 ## Coding solutions (`coding-solutions/`)
 
