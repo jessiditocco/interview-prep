@@ -12,6 +12,7 @@ Personal software engineering interview preparation
 ## Coding guides
 
 - [Big O Notation](coding-guides/01-big-o-notation.md)
+- [Memory, Primitives, Numbers & Strings](coding-guides/02-memory-primitives-and-strings.md)
 
 ## Study plan
 
