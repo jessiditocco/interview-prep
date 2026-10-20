@@ -39,6 +39,8 @@ File format:
   - **Space complexity** — Big O with a one-line justification (note whether output space is counted).
   - **Gotchas** — edge cases, off-by-ones, pitfalls.
   - Optionally: alternative approaches and their complexity.
+- Every function also gets its own docstring (pylint flags missing function docstrings). Keep it short: what the function does plus an example input/output.
+- Keep lines at 79 characters or fewer (flake8 E501).
 - Use type hints and a small `if __name__ == "__main__":` block with a few example asserts.
 
 Template:
@@ -63,6 +65,11 @@ Alternatives:
 
 
 def solution(...) -> ...:
+    """
+    <what the function does>
+
+        Input: ...  ->  ...
+    """
     ...
 
 
