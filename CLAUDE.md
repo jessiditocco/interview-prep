@@ -17,10 +17,9 @@ Personal software engineering interview prep knowledge base. Built up step by st
 
 ## Coding guides (`coding-guides/`)
 
-- One topic per file, kebab-case filename (e.g. `big-o-notation.md`).
+- One topic per file, kebab-case filename prefixed with a two-digit number in the order guides are added (e.g. `01-big-o-notation.md`, `02-arrays-and-hashing.md`). Use the next number after the highest existing one.
 - Approachable tone: plain-English explanation first, then short Python examples.
 - Prefer tables and short bullet lists over long prose. End with a quick-reference cheat sheet when it helps.
-- Add link to the question on NeetCode or whatever platform. Prompt me if I don't provide it.
 
 ## Coding solutions (`coding-solutions/`)
 
@@ -28,6 +27,7 @@ Workflow:
 
 1. The user attempts the problem themselves first. Don't write or suggest a full solution unless asked — hints only if requested.
 2. Once they're done, store *their* solution in a clean format. Preserve their approach and logic; tidy naming, formatting, and structure only. Point out bugs rather than silently rewriting the approach.
+3. Add link to the question on NeetCode or whatever platform. Prompt me if I don't provide it.
 
 File format:
 

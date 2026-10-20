@@ -11,18 +11,36 @@ Personal software engineering interview preparation
 
 ## Coding guides
 
-- [Big O Notation](coding-guides/big-o-notation.md)
+- [Big O Notation](coding-guides/01-big-o-notation.md)
 
-## Study plan 2026
-- [NeetCode 150](https://neetcode.io/practice/practice/neetcode150)
+## Study plan
+
+#### Coding
+1. Read cracking the coding interview big O-notation section. Do all of the practice problems in there.
+2. [Review concepts in NeetCode Data Structures and Algorithms for Begginers](https://neetcode.io/courses/dsa-for-beginners/2)
+3. [NeetCode 150](https://neetcode.io/practice/practice/neetcode150)
   - Start with Algorithms & Data structure for begginers [videos](https://neetcode.io/courses/dsa-for-beginners/0)
-  - Then do problems easy, medium, hard.
-- [Hello Interview Systems Design](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction)
-- AI course (find one)
-- Build AI projects
-- Eventually add behavioral questions to this & project based
-- Setup an agent (OpenClaw - or other based on pricing) - to scrape email for recent recruiter emails from the past 6 months.
-- Setup agent to collect a daily scrape of open jobs on Linkedin
+4. Then do all of the problems in there.
+   1. Easy
+   2. Medium
+   3. Hard?
+
+#### System design
+1. Read through concepts in [Hello Interview Systems Design](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction)
+
+#### AI Practice
+1. AI course (find one)
+2. Build AI projects
+
+#### General Techincal conepts
+1. Study flash cards in this repo. (Ask Claude to make you an HTML page with these concepts.)
+
+#### Behavioral questions
+1. Eventually add behavioral questions to this & project based
+
+## Interview goals
+1. Setup an agent (OpenClaw - or other based on pricing) - to scrape email for recent recruiter emails from the past 6 months.
+2. Setup agent to collect a daily scrape of open jobs on Linkedin
 
 
 ## Contacts for Jobs when ready
