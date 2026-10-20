@@ -13,6 +13,8 @@ Personal software engineering interview preparation
 
 - [Big O Notation](coding-guides/01-big-o-notation.md)
 - [Memory, Primitives, Numbers & Strings](coding-guides/02-memory-primitives-and-strings.md)
+- [Arrays](coding-guides/03-arrays.md)
+- [Hash Tables](coding-guides/04-hash-tables.md)
 
 ## Study plan
 
