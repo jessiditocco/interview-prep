@@ -2,7 +2,7 @@
 
 An **array** is a list of items stored **side by side in memory**. It's the most basic data structure, and lots of others (hash tables, stacks, heaps) are built on top of it.
 
-> See [02 — Memory, Primitives, Numbers & Strings](02-memory-primitives-and-strings.md) for how RAM and memory addresses work.
+> See [02 — Memory, Primitives, Numbers & Strings](02_memory_primitives_and_strings.md) for how RAM and memory addresses work.
 
 ## Why arrays are fast to index
 
@@ -68,7 +68,7 @@ append(5) → resize to capacity 8 and copy:
                    [1] [2] [3] [4] [5] [ ] [ ] [ ]
 ```
 
-Resizing is `O(n)`, but it happens rarely. Averaged over many appends, each `append` is **`O(1)` amortized**. See the amortized time section in [01 — Big O Notation](01-big-o-notation.md#amortized-time).
+Resizing is `O(n)`, but it happens rarely. Averaged over many appends, each `append` is **`O(1)` amortized**. See the amortized time section in [01 — Big O Notation](01_big_o_notation.md#amortized-time).
 
 **Python's `list` is a dynamic array.** (CPython grows it by about 12.5% plus a small amount instead of exactly doubling. Any growth by a percentage still gives `O(1)` amortized.)
 

@@ -5,16 +5,16 @@ Personal software engineering interview preparation
 
 | Directory | What's in it |
 |---|---|
-| [`coding-guides/`](coding-guides/) | Markdown guides on core concepts |
-| [`coding-solutions/`](coding-solutions/) | My Python solutions, each with time/space complexity and gotchas |
-| [`system-design/`](system-design/) | Markdown system design notes |
+| [`coding_guides/`](coding_guides/) | Markdown guides on core concepts |
+| [`coding_solutions/`](coding_solutions/) | My Python solutions, each with time/space complexity and gotchas |
+| [`system_design/`](system_design/) | Markdown system design notes |
 
 ## Coding guides
 
-- [Big O Notation](coding-guides/01-big-o-notation.md)
-- [Memory, Primitives, Numbers & Strings](coding-guides/02-memory-primitives-and-strings.md)
-- [Arrays](coding-guides/03-arrays.md)
-- [Hash Tables](coding-guides/04-hash-tables.md)
+- [Big O Notation](coding_guides/01_big_o_notation.md)
+- [Memory, Primitives, Numbers & Strings](coding_guides/02_memory_primitives_and_strings.md)
+- [Arrays](coding_guides/03_arrays.md)
+- [Hash Tables](coding_guides/04_hash_tables.md)
 
 ## Study plan
 
@@ -27,9 +27,11 @@ Personal software engineering interview preparation
    1. Easy
    2. Medium
    3. Hard?
+5. Do NeetCode "Core Skills" section which is foundational 20-problem track designed to teach you how to implement raw data structures from scratch before diving into algorithmic problem-solving.
 
 #### System design
 1. Read through concepts in [Hello Interview Systems Design](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction)
+2. INSTAEAD: Check Aced.
 
 #### AI Practice
 1. AI course (find one)

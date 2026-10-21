@@ -4,24 +4,25 @@ Personal software engineering interview prep knowledge base. Built up step by st
 
 ## Layout
 
-- `coding-guides/` — Markdown concept guides (Big O, data structures, patterns).
-- `coding-solutions/` — Python solutions to coding problems.
-- `system-design/` — Markdown system design notes.
+- `coding_guides/` — Markdown concept guides (Big O, data structures, patterns).
+- `coding_solutions/` — Python solutions to coding problems.
+- `system_design/` — Markdown system design notes.
 
 ## General conventions
 
+- Use snake_case for all file and folder names (Python modules must be snake_case; Markdown matches for consistency).
 - Keep everything lightweight. Guides and system design notes are Markdown only.
 - Code examples and solutions are in Python.
 - Don't overwrite or restructure existing files unless explicitly asked.
 - When adding a new guide or solution, add a link to it in `README.md`.
 
-## Coding guides (`coding-guides/`)
+## Coding guides (`coding_guides/`)
 
-- One topic per file, kebab-case filename prefixed with a two-digit number in the order guides are added (e.g. `01-big-o-notation.md`, `02-arrays-and-hashing.md`). Use the next number after the highest existing one.
+- One topic per file, snake_case filename prefixed with a two-digit number in the order guides are added (e.g. `01_big_o_notation.md`, `02_arrays_and_hashing.md`). Use the next number after the highest existing one.
 - Approachable tone: plain-English explanation first, then short Python examples.
 - Prefer tables and short bullet lists over long prose. End with a quick-reference cheat sheet when it helps.
 
-## Coding solutions (`coding-solutions/`)
+## Coding solutions (`coding_solutions/`)
 
 Workflow:
 
@@ -78,7 +79,7 @@ if __name__ == "__main__":
     print("All tests passed")
 ```
 
-## System design (`system-design/`)
+## System design (`system_design/`)
 
-- Markdown only, one topic per file, kebab-case filenames.
+- Markdown only, one topic per file, snake_case filenames.
 - Keep notes skimmable: headings, bullets, tables, simple ASCII diagrams.
