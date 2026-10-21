@@ -31,7 +31,7 @@ Workflow:
 
 File format:
 
-- Filename: snake_case problem name so it's importable, e.g. `two_sum.py`.
+- Filename: snake_case problem name prefixed with a number in the order solved, e.g. `1_contains_duplicate.py`, `2_valid_anagram.py`. Use the next number after the highest existing one in that folder.
 - Every file starts with a module docstring containing:
   - **Problem** — short problem statement (and source/link if known).
   - **Approach** — a few lines on the idea / pattern used.
