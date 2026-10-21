@@ -58,7 +58,7 @@ def is_anagram(s: str, t: str) -> bool:
     for char in t:
         count_t[char] = count_t.get(char, 0) + 1
 
-    # This costs O(k) not O(n) where k is 26 for the 26 letters in the alphabet.
+    # This costs O(k) not O(n), where k is at most 26 (one per letter).
     return count_s == count_t
 
 
