@@ -16,6 +16,10 @@ Personal software engineering interview preparation
 - [Arrays](coding_guides/03_arrays.md)
 - [Hash Tables](coding_guides/04_hash_tables.md)
 
+## System design notes
+
+- [Introduction to System Design Interviews](system_design/01_introduction.md)
+
 ## Study plan
 
 #### Coding
@@ -31,7 +35,8 @@ Personal software engineering interview preparation
 
 #### System design
 1. Read through concepts in [Hello Interview Systems Design](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction)
-2. INSTAEAD: Check Aced.
+2. INSTEAD: Check Aced.
+3. Can also check out this - https://www.hellointerview.com/blog/staff-level-system-design
 
 #### AI Practice
 1. AI course (find one)
