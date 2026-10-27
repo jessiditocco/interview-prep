@@ -19,6 +19,7 @@ Personal software engineering interview preparation
 ## System design notes
 
 - [Introduction to System Design Interviews](system_design/01_introduction.md)
+- [Delivery Framework](system_design/02_delivery_framework.md)
 
 ## Study plan
 
