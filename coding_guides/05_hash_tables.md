@@ -55,6 +55,27 @@ Chaining: "bob" and "cat" both hash to slot 3
 index 3: [bob: 25] → [cat: 40]
 ```
 
+### Open addressing example
+
+Each slot holds **one** item. On a collision, step forward to the next slot (wrapping around at the end) until you find an empty one. This is called **linear probing**.
+
+```
+capacity 8. "bob", "cat" and "dan" all hash to slot 3.
+
+insert bob → slot 3 empty         → put it in 3
+insert cat → 3 taken, try 4       → put it in 4
+insert dan → 3 taken, 4 taken     → put it in 5
+
+index:  0   1   2    3      4      5     6   7
+       [ ] [ ] [ ] [bob]  [cat]  [dan]  [ ] [ ]
+```
+
+**Lookup** follows the same path: to find `dan`, start at slot 3 and step forward until you hit `dan` (found) or an **empty slot** (not in the table).
+
+**Deleting** can't just empty the slot. If you cleared slot 4 (`cat`), a lookup for `dan` would stop at the empty slot 4 and wrongly say "not found." Instead, the slot is marked **deleted** (a "tombstone"), so lookups keep stepping past it.
+
+Python's `dict` uses open addressing with a smarter probe order than "next slot," but the idea is the same.
+
 Either way, a lookup may have to check a few items in that slot. With a good hash function and enough space, that's only a handful of checks, so it's still `O(1)` **on average**.
 
 **Worst case:** if every key collides into the same slot, you're back to scanning a list → `O(n)`. This is rare in practice, but it's why we say "`O(1)` average."
