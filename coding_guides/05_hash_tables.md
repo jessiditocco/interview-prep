@@ -90,6 +90,118 @@ So when the table gets too full, it **resizes**:
 
 Resizing is `O(n)`, but it happens rarely, so inserts are **`O(1)` amortized**. It's the same idea as a dynamic array growing (see [01 — Big O](01_big_o_notation.md#amortized-time)).
 
+## Building one
+
+A simple hash map (from NeetCode) using **open addressing** with linear probing. Keys are strings.
+
+- `size` = how many pairs are stored. `capacity` = length of the array underneath.
+- The table doubles once it's half full, so there's always an empty slot to stop at.
+
+```python
+class Pair:
+    """One key/value entry in the map."""
+
+    def __init__(self, key: str, val: int) -> None:
+        self.key = key
+        self.val = val
+
+
+class HashMap:
+    """A string-keyed hash map using open addressing (linear probing)."""
+
+    def __init__(self) -> None:
+        self.size = 0
+        self.capacity = 2
+        self.map: list[Pair | None] = [None, None]
+
+    def hash(self, key: str) -> int:
+        """Sum the ASCII codes of the key's characters, then % capacity."""
+        index = 0
+        for c in key:
+            index += ord(c)
+        return index % self.capacity
+
+    def get(self, key: str) -> int | None:
+        """Return the value for key, or None if it's missing."""
+        index = self.hash(key)
+        # This assumes we're using open addressing.
+        # Step forward until we find the key or hit an empty slot.
+        while self.map[index] is not None:
+            if self.map[index].key == key:
+                return self.map[index].val
+            index = (index + 1) % self.capacity  # wrap around at the end
+        return None
+
+    def put(self, key: str, val: int) -> None:
+        """Add a key, or update it if it's already there."""
+        index = self.hash(key)
+        while True:
+            # 1. Empty slot: insert here.
+            if self.map[index] is None:
+                self.map[index] = Pair(key, val)
+                self.size += 1
+                if self.size >= self.capacity // 2:
+                    self.rehash()
+                return
+            # 2. Same key: update its value.
+            if self.map[index].key == key:
+                self.map[index].val = val
+                return
+            # 3. Taken by a different key: try the next slot.
+            index = (index + 1) % self.capacity
+
+    def remove(self, key: str) -> None:
+        """Delete key if it's there."""
+        if not self.get(key):
+            return
+        index = self.hash(key)
+        while True:
+            if self.map[index].key == key:
+                # Bug: this leaves a hole. A later get() for a key that
+                # probed past this slot stops early at the hole.
+                self.map[index] = None
+                self.size -= 1
+                return
+            index = (index + 1) % self.capacity
+
+    def rehash(self) -> None:
+        """Double the capacity and re-insert every pair into new slots."""
+        self.capacity = 2 * self.capacity
+        old_map = self.map
+        self.map = [None] * self.capacity
+        self.size = 0
+        for pair in old_map:
+            if pair:
+                self.put(pair.key, pair.val)
+
+    def print_all(self) -> None:
+        """Print every key/value pair."""
+        for pair in self.map:
+            if pair:
+                print(pair.key, pair.val)
+
+
+m = HashMap()
+m.put("bob", 25)
+m.put("cat", 40)
+m.put("bob", 30)   # updates bob
+m.get("bob")       # 30
+m.get("zed")       # None
+m.remove("cat")
+m.get("cat")       # None
+```
+
+- `get`, `put` and `remove` usually check only a few slots → `O(1)` average.
+- `rehash` re-inserts everything → `O(n)`, but rarely, so `put` is `O(1)` amortized.
+
+**Known bugs** (kept on purpose, they're good to talk about):
+
+- **Holes from `remove`:** setting a slot to `None` can cut a probe chain short, as explained in the open addressing example above. The fix is a "deleted" marker (tombstone) that `get` skips past and `put` can reuse.
+- **`if not self.get(key)`** treats a stored value of `0` as missing, so `remove` won't delete it. Use `if self.get(key) is None` instead.
+- **Weak hash:** summing ASCII codes means anagrams like `"cat"` and `"act"` always collide.
+
+NeetCode practice: *Design HashMap*, *Design HashSet*.
+
 ## Hashable keys
 
 A key must be **hashable**: its hash can never change. In practice, that means **immutable** types.
