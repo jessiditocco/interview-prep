@@ -14,12 +14,14 @@ Personal software engineering interview preparation
 - [Big O Notation](coding_guides/01_big_o_notation.md)
 - [Memory, Primitives, Numbers & Strings](coding_guides/02_memory_primitives_and_strings.md)
 - [Arrays](coding_guides/03_arrays.md)
-- [Hash Tables](coding_guides/04_hash_tables.md)
+- [Stacks](coding_guides/04_stacks.md)
+- [Hash Tables](coding_guides/05_hash_tables.md)
 
 ## System design notes
 
 - [Introduction to System Design Interviews](system_design/01_introduction.md)
 - [Delivery Framework](system_design/02_delivery_framework.md)
+- [Networking Essentials](system_design/03_networking_essentials.md)
 
 ## Study plan
 
