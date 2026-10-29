@@ -16,7 +16,7 @@ Requirements ──> Core Entities ──> API ──> [Data Flow] ──> High-
 | Step | Time | Output |
 |---|---|---|
 | 1. Requirements | ~5 min | Top 3 functional + top 3–5 non-functional |
-| 2. Core Entities | ~2 min | Short list of nouns (User, Tweet, Follow) |
+| 2. Core Entities + Data Modeling | ~2 min | Entities and their tables with key fields (IDs, relationships) |
 | 3. API / System Interface | ~5 min | Endpoints that map to the functional reqs |
 | 4. Data Flow *(optional)* | ~5 min | Numbered list of processing steps |
 | 5. High-Level Design | ~10–15 min | Boxes-and-arrows diagram that works end to end |
@@ -62,14 +62,29 @@ Usually **skip it upfront.**
 - Only do math when the answer **changes a design decision** (e.g. "Is the topic count small enough for one min-heap, or do I need to shard it?").
 - Say so out loud: *"I'll skip estimates for now and do the math when a decision depends on it."*
 
-## 2. Core Entities (~2 min)
+## 2. Core Entities + Data Modeling (~2 min)
 
-A quick bulleted list of the main **nouns / actors**.
+List the main **nouns / actors**, then sketch a first-pass **table for each one**.
 
-- Twitter: `User`, `Tweet`, `Follow`
-- **Don't** write the full schema yet. You'll fill in fields during the high-level design.
 - Ask: Who are the actors? Do they overlap? What nouns do the functional reqs need?
 - Pick clear names.
+- For each table, write only the **primary key and the relationships** (foreign keys) for now.
+- **Don't** write the full schema yet. You'll fill in the rest during the high-level design.
+
+Twitter example (first pass):
+
+```
+User     userId (PK), username
+Tweet    tweetId (PK), userId (FK -> User), text, createdAt
+Follow   followerId (FK -> User), followeeId (FK -> User)
+```
+
+### When the data model gets filled in
+
+| Step | What you do to the data model |
+|---|---|
+| **Core Entities** | Entities, tables, primary keys, relationships |
+| **High-Level Design** | As you walk each endpoint, add the fields, indexes, and DB choice it needs to meet the requirement |
 
 ## 3. API / System Interface (~5 min)
 
@@ -119,7 +134,8 @@ Draw boxes and arrows: clients, servers, databases, caches, etc.
 - **Walk through the API endpoints one by one** and build up the design as you go.
 - **Talk as you draw.** Explain how data flows and what state changes, from request to response.
 - See a spot where a cache or queue might help? **Note it briefly and move on.** Save it for deep dives.
-- Next to each database, write only the **fields that matter** to the design. Skip obvious columns and types.
+- **Finish the data model as you go.** For each endpoint, ask what data it reads and writes, then add the fields and indexes it needs to the tables from Core Entities. Write only the **fields that matter** to the design. Skip obvious columns and types.
+  - e.g. `GET /feed` needs tweets by followed users, newest first → add an index on `Tweet(userId, createdAt)`.
 
 ## 6. Deep Dives (~10 min)
 
@@ -157,7 +173,7 @@ Twitter example deep dives:
 | Functional reqs | "Users should be able to..." (top 3) |
 | Non-functional reqs | "The system should..." (top 3–5, quantified) |
 | Estimation | Skip upfront. Do math only when it changes a decision. |
-| Entities | Short list of nouns. No full schema yet. |
+| Entities + data model | Nouns and their tables with keys and relationships. Fill in the rest during high-level design. |
 | API | REST by default, plural nouns, user comes from the auth token |
 | High-level design | Simple, working, built endpoint by endpoint. Narrate. |
 | Deep dives | Meet the non-functional reqs, fix bottlenecks. Senior candidates lead this. |
