@@ -22,6 +22,7 @@ Personal software engineering interview preparation
 - [Introduction to System Design Interviews](system_design/01_introduction.md)
 - [Delivery Framework](system_design/02_delivery_framework.md)
 - [Networking Essentials](system_design/03_networking_essentials.md)
+- [API Design](system_design/04_api_design.md)
 
 ## Study plan
 
