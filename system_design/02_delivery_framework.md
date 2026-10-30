@@ -16,10 +16,10 @@ Requirements ──> Core Entities ──> API ──> [Data Flow] ──> High-
 | Step | Time | Output |
 |---|---|---|
 | 1. Requirements | ~5 min | Top 3 functional + top 3–5 non-functional |
-| 2. Core Entities + Data Modeling | ~2 min | Entities and their tables with key fields (IDs, relationships) |
+| 2. Core Entities | ~2 min | List of entities, optionally with a rough sketch of key fields (IDs, relationships) |
 | 3. API / System Interface | ~5 min | Endpoints that map to the functional reqs |
 | 4. Data Flow *(optional)* | ~5 min | Numbered list of processing steps |
-| 5. High-Level Design | ~10–15 min | Boxes-and-arrows diagram that works end to end |
+| 5. High-Level Design | ~10–15 min | Boxes-and-arrows diagram that works end to end, **plus most of the data model** |
 | 6. Deep Dives | ~10 min | Hardened design that meets the non-functional reqs |
 
 ## 1. Requirements (~5 min)
@@ -62,16 +62,16 @@ Usually **skip it upfront.**
 - Only do math when the answer **changes a design decision** (e.g. "Is the topic count small enough for one min-heap, or do I need to shard it?").
 - Say so out loud: *"I'll skip estimates for now and do the math when a decision depends on it."*
 
-## 2. Core Entities + Data Modeling (~2 min)
+## 2. Core Entities (~2 min)
 
-List the main **nouns / actors**, then sketch a first-pass **table for each one**.
+List the main **nouns / actors**. This is a quick list, **not** the full data model.
 
 - Ask: Who are the actors? Do they overlap? What nouns do the functional reqs need?
 - Pick clear names.
-- Define each entity as a **table** with its **high-level columns**. Add primary and foreign keys where they're obvious.
-- **Don't** write the full schema yet. Indexes, extra columns, and other details come during the high-level design.
+- Optionally jot a few key fields (IDs, obvious relationships). Keep it rough.
+- **Most data modeling happens in High-Level Design**, once you know what each endpoint reads and writes. Defining columns now is guessing.
 
-Twitter example (first pass):
+Twitter example (rough sketch):
 
 ```
 User     userId (PK), username
@@ -83,8 +83,8 @@ Follow   followerId (FK -> User), followeeId (FK -> User)
 
 | Step | What you do to the data model |
 |---|---|
-| **Core Entities** | Define tables with high-level columns, plus primary/foreign keys where obvious |
-| **High-Level Design** | As you walk each endpoint, add indexes, other columns, and anything else it needs to meet the requirement |
+| **Core Entities** | Light: name the entities, maybe a few key fields (IDs, relationships) |
+| **High-Level Design** | **Most of the work.** Choose the database, then outline only the columns the functional reqs need, next to the DB box |
 
 ## 3. API / System Interface (~5 min)
 
@@ -134,8 +134,22 @@ Draw boxes and arrows: clients, servers, databases, caches, etc.
 - **Walk through the API endpoints one by one** and build up the design as you go.
 - **Talk as you draw.** Explain how data flows and what state changes, from request to response.
 - See a spot where a cache or queue might help? **Note it briefly and move on.** Save it for deep dives.
-- **Finish the data model as you go.** For each endpoint, ask what data it reads and writes, then add indexes, other columns, and anything else it needs to the tables from Core Entities. Write only the **fields that matter** to the design. Skip obvious columns and types.
+
+### Data modeling in the high-level design
+
+This is where most data modeling happens. Two steps:
+
+1. **Choose the database.** Pick it when you draw the DB box (e.g. Postgres, DynamoDB). The choice affects how the data is stored: tables and joins vs. key-value items vs. documents.
+2. **Outline the columns next to the DB box.** Include only the columns needed to satisfy the **functional requirements**. Add keys and indexes as each endpoint needs them. Skip obvious columns and types.
+
+- Walk each endpoint and ask what data it reads and writes.
   - e.g. `GET /feed` needs tweets by followed users, newest first → add an index on `Tweet(userId, createdAt)`.
+
+```
+┌──────────────┐   Tweet:  tweetId (PK), userId, text, createdAt
+│  Postgres    │           index (userId, createdAt)
+└──────────────┘   Follow: followerId, followeeId
+```
 
 ## 6. Deep Dives (~10 min)
 
@@ -173,7 +187,8 @@ Twitter example deep dives:
 | Functional reqs | "Users should be able to..." (top 3) |
 | Non-functional reqs | "The system should..." (top 3–5, quantified) |
 | Estimation | Skip upfront. Do math only when it changes a decision. |
-| Entities + data model | Tables with high-level columns and PK/FK. Add indexes and other columns during high-level design. |
+| Entities | Quick list of nouns, maybe key fields. Most data modeling happens in high-level design. |
+| Data model (HLD) | 1) Choose the DB. 2) Outline only the columns the functional reqs need, next to the DB. |
 | API | REST by default, plural nouns, user comes from the auth token |
 | High-level design | Simple, working, built endpoint by endpoint. Narrate. |
 | Deep dives | Meet the non-functional reqs, fix bottlenecks. Senior candidates lead this. |
