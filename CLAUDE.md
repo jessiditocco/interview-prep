@@ -14,7 +14,6 @@ Personal software engineering interview prep knowledge base. Built up step by st
 - Keep everything lightweight. Guides and system design notes are Markdown only.
 - Code examples and solutions are in Python.
 - Don't overwrite or restructure existing files unless explicitly asked.
-- When adding a new guide, add a link to it in `README.md`. Don't list solutions in the README.
 
 ## Coding guides (`coding_guides/`)
 

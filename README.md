@@ -17,13 +17,6 @@ Personal software engineering interview preparation
 - [Stacks](coding_guides/04_stacks.md)
 - [Hash Tables](coding_guides/05_hash_tables.md)
 
-## System design notes
-
-- [Introduction to System Design Interviews](system_design/01_introduction.md)
-- [Delivery Framework](system_design/02_delivery_framework.md)
-- [Networking Essentials](system_design/03_networking_essentials.md)
-- [API Design](system_design/04_api_design.md)
-
 ## Study plan
 
 #### Coding
