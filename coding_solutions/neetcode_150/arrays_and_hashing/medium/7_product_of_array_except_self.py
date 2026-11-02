@@ -41,7 +41,10 @@ Gotchas:
 Alternatives:
     - Brute force: for each i, multiply every other number.
       O(n^2) time, O(1) extra space.
-    - Division (not allowed by the problem): multiply all non-zero numbers
+    - Division (not allowed by the problem): the naive version, total
+      product // nums[i], also breaks on zeros. With [1, 2, 0, 4] the
+      total is 0, so index 2 does 0 // 0 (ZeroDivisionError) when the
+      answer should be 8. To make it work, multiply all non-zero numbers
       and count the zeros.
         - 2+ zeros: every answer is 0.
         - 1 zero:   the zero's index gets the product, all others get 0.
