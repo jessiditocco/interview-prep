@@ -2,8 +2,6 @@
 Problem: Top K Frequent Elements
 Link: https://neetcode.io/problems/top-k-elements-in-list
 
-REVISIT
-
 Given an integer array nums and an integer k, return the k most frequent
 elements in the array. The answer is always unique and can be returned in
 any order.

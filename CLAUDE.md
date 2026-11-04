@@ -28,7 +28,6 @@ Workflow:
 1. The user attempts the problem themselves first. Don't write or suggest a full solution unless asked — hints only if requested.
 2. Once they're done, store *their* solution in a clean format. Preserve their approach and logic; tidy naming, formatting, and structure only. Point out bugs rather than silently rewriting the approach.
 3. Add link to the question on NeetCode or whatever platform. Prompt me if I don't provide it.
-4. If the user didn't solve it cleanly on the first try (needed hints, had bugs, or needed fixes), add a line with just `REVISIT` right after the link in the module docstring. No date or notes. Search for REVISIT to find them all.
 
 File format:
 

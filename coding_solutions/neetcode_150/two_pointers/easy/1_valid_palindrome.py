@@ -2,8 +2,6 @@
 Problem: Valid Palindrome
 Link: https://neetcode.io/problems/is-palindrome
 
-REVISIT
-
 Given a string s, return True if it reads the same forward and backward,
 ignoring case and any non-alphanumeric characters (letters A-Z, a-z and
 digits 0-9 only).

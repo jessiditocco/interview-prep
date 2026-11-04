@@ -2,8 +2,6 @@
 Problem: Two Integer Sum II
 Link: https://neetcode.io/problems/two-integer-sum-ii
 
-REVISIT
-
 Given an array of integers `numbers` sorted in non-decreasing order, return
 the 1-indexed positions [index1, index2] of the two numbers that add up to
 `target`, with index1 < index2. You can't use the same element twice.

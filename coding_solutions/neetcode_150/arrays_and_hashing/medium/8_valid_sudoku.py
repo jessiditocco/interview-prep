@@ -2,8 +2,6 @@
 Problem: Valid Sudoku
 Link: https://neetcode.io/problems/valid-sudoku
 
-REVISIT
-
 Given a 9 x 9 Sudoku board, return True if the filled cells are valid:
     - Each row has no duplicate digits 1-9.
     - Each column has no duplicate digits 1-9.

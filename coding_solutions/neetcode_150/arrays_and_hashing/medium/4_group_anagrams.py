@@ -2,8 +2,6 @@
 Problem: Group Anagrams
 Link: https://neetcode.io/problems/anagram-groups/question?list=neetcode150
 
-REVISIT
-
 Given an array of strings strs, group all anagrams together into sublists.
 The output can be in any order. An anagram has exactly the same characters
 as another string, possibly in a different order.

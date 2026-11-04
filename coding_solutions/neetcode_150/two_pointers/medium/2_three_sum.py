@@ -2,8 +2,6 @@
 Problem: 3Sum
 Link: https://neetcode.io/problems/three-integer-sum
 
-REVISIT
-
 Given an integer array nums, return all triplets [nums[i], nums[j], nums[k]]
 with distinct indices i, j, k where the three numbers sum to 0. The output
 must not contain duplicate triplets. Order doesn't matter.

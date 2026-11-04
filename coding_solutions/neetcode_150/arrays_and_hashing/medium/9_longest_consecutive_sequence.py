@@ -2,8 +2,6 @@
 Problem: Longest Consecutive Sequence
 Link: https://neetcode.io/problems/longest-consecutive-sequence
 
-REVISIT
-
 Given an integer array nums, return the length of the longest run of
 consecutive numbers (each exactly 1 greater than the last). The numbers
 can be anywhere in the array. Must run in O(n) time.

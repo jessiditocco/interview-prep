@@ -2,8 +2,6 @@
 Problem: Product of Array Except Self
 Link: https://neetcode.io/problems/products-of-array-discluding-self
 
-REVISIT
-
 Given an integer array nums, return an array output where output[i] is the
 product of all the elements of nums except nums[i]. Solve it in O(n) time
 without using division.

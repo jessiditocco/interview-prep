@@ -2,8 +2,6 @@
 Problem: Encode and Decode Strings
 Link: https://neetcode.io/problems/string-encode-and-decode
 
-REVISIT
-
 Design an algorithm to encode a list of strings into a single string (to
 send over a network), and decode that string back into the original list.
 
