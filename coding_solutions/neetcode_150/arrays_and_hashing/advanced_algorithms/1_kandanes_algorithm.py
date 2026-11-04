@@ -1,24 +1,45 @@
 """
-Kadanes Algorithm: Claude, fill in with details about what it is and add the question....
+Kadane's Algorithm
+A technique for finding the largest sum of any contiguous subarray in one
+pass. The idea: walk left to right keeping a running sum, and drop that
+running sum whenever it goes negative, because a negative prefix can only
+make whatever comes next smaller.
 
-q: Find non-empty subarray with largest sum.
+Problem: Maximum Subarray
+Link: https://neetcode.io/problems/maximum-subarray
 
-[4, -1, 2, -7, 3, 4]
-Few things to note:
-- Must return at least 1 value. If we have all negatives, return will just
-include 1 value from the array, the least negative number.
+Given an integer array `nums`, find the non-empty subarray with the largest
+sum and return that sum.
 
-Solutions:
-1. Brute force. To find the max subaray with the largest sum, we can keep track 
-of max, and iterate through each item, and then each item again n(^2) to find
-the sums and replace the current max.
-2. Next solution, we can start at the begginign of the array and just loop through
-once keeping track of the current sum by adding the previous current sum to the n that
-we are currently on. Then we compare that to our current max and only update the max if the current
-sum is bigger than what we're on. Because we can condense all of the previoius elements in the array's
-sum into one value, if our "previous" sum is negative, we can just choose to not add that to our new value
-since that will no matter what make our next number EVREN smaller. So, in this case, we'd just reset the
-current sum to n.
+    Input: nums = [4, -1, 2, -7, 3, 4]  ->  7   (subarray [3, 4])
+    Input: nums = [-3, -1, -2]          ->  -1  (subarray [-1])
+
+Approach (Kadane's, one pass):
+    Keep `curr_sum` (best sum of a subarray ending here) and `max_sum`.
+    For each num:
+        - If `curr_sum` is negative, reset it to 0 (start fresh at num).
+        - Add num to `curr_sum`.
+        - Update `max_sum` if `curr_sum` is bigger.
+    All the earlier elements collapse into a single number, `curr_sum`.
+    If that number is negative, carrying it forward only hurts.
+
+        num:       4   -1    2   -7    3    4
+        curr_sum:  4    3    5   -2    3    7   (-2 resets before 3)
+        max_sum:   4    4    5    5    5    7
+
+Time:  O(n) — one pass through the array.
+Space: O(1) — just two running numbers.
+
+Gotchas:
+    - The subarray must be non-empty. If every number is negative, the
+      answer is the least negative number, not 0.
+    - So start `max_sum` at nums[0], not 0.
+    - Reset to 0 BEFORE adding num, so a single number is always a
+      candidate.
+
+Alternatives:
+    - Brute force: for each start index i, extend to every end index j,
+      keeping a running sum and tracking the max — O(n^2) time, O(1) space.
 """
 from typing import List
 
