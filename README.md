@@ -28,8 +28,10 @@ Personal software engineering interview preparation
    1. Easy
    2. Medium
    3. Hard?
-5. Do NeetCode "Core Skills" section which is foundational 20-problem track designed to teach you how to implement raw data structures from scratch before diving into algorithmic problem-solving.
-6. Do "Data structures and algorithsm" course, for each lecture complete suggested problems.
+After above, consider:
+- Do NeetCode "Core Skills" section which is foundational 20-problem track designed to teach you how to implement raw data structures from scratch before diving into algorithmic problem-solving.
+- Do "Data structures and algorithsm" course, for each lecture complete suggested problems.
+- Do courses -> Advanced Algorithms
 
 #### System design
 1. Read through concepts in [Hello Interview Systems Design](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction)
