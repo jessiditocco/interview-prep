@@ -169,7 +169,7 @@
 <div class="wrap">
   <header>
     <h1>Envelope Math Flashcards</h1>
-    <p class="sub">Drill the numbers behind system design estimates. Say your answer out loud, then reveal.</p>
+    <p class="sub">Drill the numbers behind system design estimates, using 2026 hardware limits. Say your answer out loud, then reveal.</p>
   </header>
 
   <nav class="decks" id="decks" aria-label="Decks"></nav>
@@ -214,6 +214,9 @@
     { id: "bandwidth", name: "Storage & bandwidth" },
     { id: "rps", name: "Requests/sec" },
     { id: "powers", name: "Powers of 10" },
+    { id: "hardware", name: "Hardware 2026" },
+    { id: "components", name: "Components" },
+    { id: "traps", name: "Interview traps" },
     { id: "drills", name: "Math drills" },
   ];
 
@@ -246,12 +249,13 @@
     ["sizes", "Size of a typical laptop SSD?", "512 GB – 2 TB", "Hundreds of movies or hundreds of thousands of photos."],
     ["sizes", "Where do DB rows go vs photos and videos?", "Rows → database · media → object storage (e.g. S3)", "They are 5–6 orders of magnitude apart, so they need different storage."],
     // Storage & bandwidth
-    ["bandwidth", "What does storage (SSD/disk) measure?", "Data kept persistently", "Units: GB, TB, PB. Example: a 500 GB Postgres database."],
-    ["bandwidth", "What does memory (RAM) measure?", "Fast working data held at once", "Units: GB, TB. Example: a Redis instance with 32 GB of RAM."],
+    ["bandwidth", "What does storage (SSD/disk) measure?", "Data kept persistently", "Units: GB, TB, PB. Example: one Postgres instance can hold up to 64 TiB."],
+    ["bandwidth", "What does memory (RAM) measure?", "Fast working data held at once", "Units: GB, TB. Example: one cache node (e.g. Redis) can hold up to ~1 TB."],
     ["bandwidth", "What does bandwidth / throughput measure?", "Data moved per second", "Units: MB/s, GB/s, Mbps, Gbps."],
     ["bandwidth", "MB/s vs Mbps: which is bits and which is bytes?", "MB/s = bytes · Mbps = bits", "Capital B is bytes, lowercase b is bits."],
     ["bandwidth", "Convert 100 Mbps to MB/s.", "12.5 MB/s", "Divide bits by 8: 100 ÷ 8 = 12.5. Theoretical max, before overhead."],
     ["bandwidth", "Convert 1 Gbps to MB/s.", "125 MB/s", "1 Gbps = 1,000 Mbps. 1,000 ÷ 8 = 125."],
+    ["bandwidth", "A standard cloud instance has 25 Gbps of network. How many GB/s is that?", "≈ 3 GB/s", "25,000 Mbps ÷ 8 = 3,125 MB/s."],
     // RPS
     ["rps", "Exact number of seconds in a day?", "86,400", "24 × 60 × 60."],
     ["rps", "Seconds in a day, rounded for mental math?", "≈ 100,000 (10⁵)", "So requests/day ÷ 10⁵ ≈ requests/second."],
@@ -272,6 +276,47 @@
     ["powers", "O(n²) with n = 1,000,000: roughly how many operations?", "1 trillion (10¹²)", "(10⁶)² = 10¹². This is why quadratic falls over at scale."],
     ["powers", "Multiplying powers of 10: 10⁷ × 10² = ?", "10⁹", "Add the exponents."],
     ["powers", "Dividing powers of 10: 10⁹ ÷ 10⁵ = ?", "10⁴", "Subtract the exponents."],
+    // Hardware 2026
+    ["hardware", "RAM and CPU on a large general-purpose server (e.g. AWS M6i.32xlarge)?", "512 GiB RAM · 128 vCPUs", "Many apps that once needed a distributed system now fit on one machine."],
+    ["hardware", "How much RAM can a memory-optimized server have?", "4 TB, up to 24 TB", "X1e.32xlarge has 4 TB. U-24tb1.metal has 24 TB."],
+    ["hardware", "How much local SSD storage can one instance have?", "~60 TB", "e.g. i3en.24xlarge. HDD instances like D3en.12xlarge reach 336 TB."],
+    ["hardware", "How much can object storage like S3 hold?", "Effectively unlimited", "Petabyte-scale deployments are standard. Storage is rarely the constraint now."],
+    ["hardware", "Typical network bandwidth for a standard cloud instance?", "25 Gbps", "High-performance instances: 50–100 Gbps or more."],
+    ["hardware", "Network latency within one availability zone (AZ)?", "< 1 ms", "Same datacenter area. Very fast."],
+    ["hardware", "Network latency across AZs in the same region?", "1 – 2 ms", "Still fast enough for synchronous replication."],
+    ["hardware", "Network latency across regions?", "50 – 150 ms", "This is why geographic distribution is a real design concern."],
+    ["hardware", "Latency of an indexed row lookup on SSD?", "Sub-ms to a few ms", "It's fast. Don't add a cache just for simple indexed lookups."],
+    // Components
+    ["components", "Cache: max memory on one instance?", "Up to ~1 TB", "The old 32–64 GB Redis advice is outdated. You can often cache the whole dataset."],
+    ["components", "Cache: read latency?", "< 1 ms", "Writes: < 1 ms same AZ, 1–2 ms cross-AZ."],
+    ["components", "Cache: throughput per instance?", "100k – 200k+ ops/sec", "e.g. ElastiCache Redis. Simple reads and writes cost about the same."],
+    ["components", "Cache: when should you scale it?", "~1 TB data · 100k+ ops/sec · need < 0.5 ms", "Also: hit rate < 80%, memory > 80%, or cache churn. The bottleneck is usually ops/sec or network, not memory."],
+    ["components", "Database: max storage on a single instance?", "64 TiB (Aurora: 256 TiB)", "Single Postgres/MySQL instances routinely hold dozens of TB."],
+    ["components", "Database: read latency?", "1–5 ms cached · 5–30 ms from disk", "For tuned RDS / Aurora setups."],
+    ["components", "Database: write (commit) latency?", "5 – 15 ms", "For a single-node, high-performance setup."],
+    ["components", "Database: read throughput on one node?", "Up to 50k TPS", "TPS = transactions per second."],
+    ["components", "Database: write throughput on one node?", "10k – 20k TPS", "Simple inserts and updates on tuned Postgres can reach 20k+ per second."],
+    ["components", "Database: concurrent connections?", "5k – 20k", "Depends on the database and instance type."],
+    ["components", "Database: when should you consider sharding?", "~50 TiB data · > 10k write TPS", "Also: geographic distribution needs, or backup windows stretching into hours."],
+    ["components", "Does a single database mean a single point of failure?", "No", "Run a primary with read replicas and multi-AZ failover. Replication (availability) is separate from sharding (scale)."],
+    ["components", "App server: concurrent connections per instance?", "100k+", "For optimized configurations."],
+    ["components", "App server: typical CPU and RAM?", "8–64 cores · 64–512 GB RAM", "Up to ~2 TB of RAM is available."],
+    ["components", "App server: what is usually the first bottleneck?", "CPU", "Not memory. Local caching and in-memory work are fair game."],
+    ["components", "App server: when should you scale horizontally?", "CPU or memory > 70–80%", "Also: latency over SLA, connections near 100k, or network near its limit."],
+    ["components", "App server: how long to start a new instance?", "Tens of seconds to minutes", "Fast enough that auto-scaling beats over-provisioning."],
+    ["components", "Message queue (Kafka): throughput per broker?", "Up to 1M messages/sec", "Scale when nearing ~800k messages/sec."],
+    ["components", "Message queue: end-to-end latency?", "1 – 5 ms", "Fast enough to use inside synchronous request flows, as long as there's no backlog."],
+    ["components", "Message queue: message size and storage per broker?", "1 KB – 10 MB messages · up to 50 TB", "Retention of weeks to months."],
+    ["components", "Message queue: when should you scale?", "~800k msgs/sec per broker", "Also: ~200k partitions per cluster, or consumer lag that keeps growing."],
+    // Interview traps
+    ["traps", "Design Yelp: 10M businesses at ~1 KB each. Total size? Shard?", "10 GB (~100 GB with reviews). No.", "10⁷ × 10³ B = 10¹⁰ B = 10 GB. Fits easily on one database."],
+    ["traps", "Leaderboard: 100k competitions × 100k users × 40 B (36 B ID + 4 B score). Fits in one cache?", "400 GB. Yes.", "10⁵ × 10⁵ × 40 B = 4 × 10¹¹ B. Under the ~1 TB cache limit, so no sharding."],
+    ["traps", "Your database is 500 GB to 2 TB. Should you shard?", "No", "Single instances hold dozens of TB. Do the math before sharding."],
+    ["traps", "5k writes/sec: do you need a message queue to buffer them?", "No", "Tuned Postgres handles 20k+ simple writes/sec. Try batching, better indexes, or connection pooling first."],
+    ["traps", "Should you add a cache to speed up a simple indexed row lookup?", "Usually no", "Indexed SSD lookups take sub-ms to a few ms. Do cache expensive queries."],
+    ["traps", "When is a message queue worth adding?", "Guaranteed delivery, event sourcing, spikes over DB capacity, decoupling", "Spikes means more than ~20k writes/sec for one Postgres instance."],
+    ["traps", "What actually limits database write capacity?", "Complex transactions, too many indexes, cascading updates, read contention", "Not the raw count of simple inserts."],
+    ["traps", "How precise should cost estimates be in an interview?", "Order of magnitude only", "Don't memorize pricing. But 100 machines when 1 will do raises a flag."],
   ].map(([deck, q, a, note], i) => ({ id: "c" + i, deck, q, a, note }));
 
   // ---------- Generated math drills ----------
@@ -330,11 +375,11 @@
       };
     },
     () => { // Mbps -> MB/s
-      const m = pick([80, 100, 200, 400, 800, 1000, 10000]);
+      const m = pick([100, 1000, 10000, 25000, 50000, 100000]);
       const label = m >= 1000 ? `${m / 1000} Gbps` : `${m} Mbps`;
       return {
         q: `A network link is rated at ${label}. What is the max transfer rate in MB/s?`,
-        a: trim(m / 8) + " MB/s",
+        a: trim(m / 8) + " MB/s" + (m >= 8000 ? ` (≈ ${trim(m / 8000)} GB/s)` : ""),
         steps: [
           m >= 1000 ? `${label} = ${m.toLocaleString()} Mbps` : `Mbps is bits; 8 bits = 1 byte`,
           `${m.toLocaleString()} ÷ 8 = ${trim(m / 8)} MB/s`,
@@ -364,6 +409,58 @@
           `n = ${sci(n)}`,
           `n² = ${sci(n)} × ${sci(n)} = ${sci(n * n)}`,
           `≈ ${fmtCount(n * n)} operations`,
+        ],
+      };
+    },
+    () => { // dataset size -> does it need sharding?
+      const n = pick([1e6, 10e6, 100e6, 1e9, 10e9]);
+      const s = pick([500, 1000, 2000, 5000]);
+      const t = n * s;
+      const verdict = t <= 1e12
+        ? "Fits in one cache (up to ~1 TB) and on one database. No sharding."
+        : t <= 50e12
+          ? "Too big for one cache, but fits on one database (shard trigger ~50 TB)."
+          : "Over ~50 TB. Time to consider sharding.";
+      return {
+        q: `You store ${fmtCount(n)} records at ${fmtBytes(s)} each. How big is the dataset, and does it need sharding?`,
+        a: fmtBytes(t),
+        note: verdict,
+        steps: [
+          `${sci(n)} × ${sci(s)} B = ${sci(t)} B`,
+          `= ${fmtBytes(t)}`,
+          `Cache limit ~1 TB · DB shard trigger ~50 TB`,
+        ],
+      };
+    },
+    () => { // writes/day -> can one DB handle it?
+      const w = pick([100e6, 500e6, 1e9, 2e9, 5e9]);
+      const wps = w / 1e5;
+      const verdict = wps < 10000
+        ? "One database handles this easily. No queue needed."
+        : wps <= 20000
+          ? "At the ~10k write TPS scale trigger. Simple writes on tuned Postgres are still OK."
+          : "Above ~20k writes/sec. Consider sharding, or a queue to absorb spikes.";
+      return {
+        q: `Your app does ${fmtCount(w)} writes per day. Average writes per second? Can one database handle it?`,
+        a: `≈ ${trim(wps)} writes/sec`,
+        note: verdict,
+        steps: [
+          `${sci(w)} ÷ 10⁵ = ${trim(wps)} writes/sec`,
+          `One DB: ~10k–20k simple writes/sec`,
+        ],
+      };
+    },
+    () => { // reads/day -> cache nodes
+      const r = pick([1e9, 5e9, 10e9, 20e9, 50e9]);
+      const ops = r / 1e5;
+      const nodes = Math.max(1, Math.ceil(ops / 1e5));
+      return {
+        q: `A cache serves ${fmtCount(r)} reads per day. Average ops/sec? How many cache nodes at ~100k ops/sec each?`,
+        a: `≈ ${trim(ops)} ops/sec · ${nodes} node${nodes > 1 ? "s" : ""}`,
+        steps: [
+          `${sci(r)} ÷ 10⁵ = ${trim(ops)} ops/sec`,
+          `${trim(ops)} ÷ 100k ≈ ${nodes}`,
+          `Plan extra headroom for peak traffic`,
         ],
       };
     },
