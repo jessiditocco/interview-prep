@@ -192,9 +192,9 @@ Many apps that once needed a distributed system now fit on **one machine**.
 | Write latency | < 1 ms same-AZ, 1–2 ms cross-AZ |
 | Throughput | **100k–200k+ ops/sec** per instance |
 
-**Scale when:** dataset nears ~1 TB · sustained 100k+ ops/sec · need < 0.5 ms consistently · hit rate < 80% · memory > 80% · cache churn.
+**Scale when:** dataset nears ~1 TB · sustained 100k+ ops/sec · latency > 1 ms or need < 0.5 ms consistently · hit rate < 80% · memory > 80% · cache churn/thrashing.
 
-- The old "32–64 GB Redis" limits are gone. You can often **cache the entire dataset** and skip complex partial-caching logic.
+- The old "32–64 GB Redis" limits are gone. You can often **cache the entire dataset** and skip complex partial-caching logic. This "cache everything" approach usually costs less than the engineering time spent on selective caching.
 - When you do scale, the bottleneck is usually **ops/sec or network**, not memory.
 
 ### Databases (Postgres / MySQL / Aurora)
@@ -209,6 +209,10 @@ Many apps that once needed a distributed system now fit on **one machine**.
 | Connections | 5k–20k concurrent |
 
 **Consider sharding when:** data nears **~50 TiB** · writes consistently **> 10k TPS** · need < 5 ms uncached reads · geographic distribution · backup windows stretch into hours.
+
+- For millions or even tens of millions of users, a well-tuned single database can often handle the load. The bottleneck is usually operational (backups, failover), not raw performance.
+- Only the world's largest systems (social networks, e-commerce giants) truly need sharding.
+- When you do scale, name what's driving it: data volume, write throughput, backup windows, or geographic distribution.
 
 > **Single instance ≠ single point of failure.** You still run a primary with read replicas and multi-AZ failover. Replication (availability) is a separate concern from sharding (scale).
 
@@ -239,7 +243,8 @@ Many apps that once needed a distributed system now fit on **one machine**.
 
 **Scale when:** nearing **~800k msgs/sec** per broker · ~200k partitions per cluster · consumer lag keeps growing · need cross-region replication.
 
-- Sub-5 ms latency means queues can sit **inside synchronous request flows** (as long as there's no backlog).
+- Sub-5 ms latency means queues can sit **inside synchronous request flows** (as long as there's no backlog). You get reliable delivery and decoupling without making the API async.
+- Speed plus long retention makes queues a backbone for **event sourcing, real-time analytics, and data integration**.
 
 ## 11. Common interview mistakes
 
