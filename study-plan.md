@@ -11,9 +11,11 @@
    3. Hard?
 
 After the above, consider:
+- Courses: "Data Structures and Algorithms begginers" course: for each lecture, complete the suggested problems.
+- Courses → Advanced Algorithms. Watch new vidoes and do all of the problems in there.
 - NeetCode "Core Skills": a foundational 20-problem track on implementing raw data structures from scratch before diving into algorithmic problem-solving.
-- The "Data Structures and Algorithms" course: for each lecture, complete the suggested problems.
-- Courses → Advanced Algorithms.
+
+
 
 ## System Design
 
