@@ -41,6 +41,7 @@ Alternatives:
     - Brute force: for each start index i, extend to every end index j,
       keeping a running sum and tracking the max — O(n^2) time, O(1) space.
 """
+
 from typing import List
 
 
@@ -52,13 +53,13 @@ def kandanes_brute_force(nums: List[int]) -> int:
         curr_sum = 0
         for j in range(i, len(nums)):
             curr_sum += nums[j]
-            max_sum = max(curr_sum, max_sum)
+            max_sum = max(max_sum, curr_sum)
     return max_sum
 
 
 def kandanes_algorithm_two_pointer(nums: List[int]) -> int:
     """O(n).
-    
+
     This is kind of the 2 pointer approach.
     """
     max_sum = nums[0]
@@ -72,8 +73,7 @@ def kandanes_algorithm_two_pointer(nums: List[int]) -> int:
     return max_sum
 
 
-### TODO - COME BACK TO THIS AFTER WATCH SLIDING WINDOW!!!!!
-    
+# TODOOO -- REWATCH AND REDO THESE.
 
 if __name__ == "__main__":
     assert kandanes_brute_force([4, -1, 2, -7, 3, 4]) == 7
