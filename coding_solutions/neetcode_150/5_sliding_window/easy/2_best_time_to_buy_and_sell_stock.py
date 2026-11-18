@@ -57,13 +57,16 @@ def best_time_to_buy_and_sell_stock(prices: List[int]) -> int:
         Input: prices = [10, 1, 5, 6, 7, 1]  ->  6
     """
     max_profit = 0
-    left = 0  # buy day: lowest price seen so far
+    left, right = 0, 0
 
-    for right in range(1, len(prices)):
-        if prices[left] > prices[right]:
-            left = right
-        else:
+    while right < len(prices):
+        if prices[left] < prices[right]:
+            # profitable
             max_profit = max(max_profit, prices[right] - prices[left])
+        else:
+            left = right
+
+        right += 1
 
     return max_profit
 
