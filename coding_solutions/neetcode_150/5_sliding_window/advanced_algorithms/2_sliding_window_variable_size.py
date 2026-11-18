@@ -65,17 +65,20 @@ def shortest_subarray(nums: List[int], target: int) -> int:
 
         Input: nums = [2, 3, 1, 2, 4, 3], target = 6  ->  2
     """
-    length = float("inf")
     total = 0
+    length = float("inf")
     left = 0
+    right = 0
 
-    for right in range(len(nums)):
+    while right < len(nums):
         total += nums[right]
 
         while total >= target:
             length = min(length, right - left + 1)
-            total -= nums[left]
+            total = total - nums[left]
             left += 1
+
+        right += 1
 
     return int(length) if length < float("inf") else 0
 
