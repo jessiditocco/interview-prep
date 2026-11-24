@@ -4,9 +4,11 @@ Personal software engineering interview prep knowledge base. Built up step by st
 
 ## Layout
 
-- `coding_guides/` — Markdown concept guides (Big O, data structures, patterns).
-- `coding_solutions/` — Python solutions to coding problems.
+- `coding/`
+  - `guides/` — Markdown concept guides (Big O, data structures, patterns).
+  - `solutions/` — Python solutions to coding problems.
 - `system_design/` — Markdown system design notes.
+- `apps/` — Small standalone study apps (e.g. HTML flashcards).
 
 ## General conventions
 
@@ -15,13 +17,13 @@ Personal software engineering interview prep knowledge base. Built up step by st
 - Code examples and solutions are in Python.
 - Don't overwrite or restructure existing files unless explicitly asked.
 
-## Coding guides (`coding_guides/`)
+## Coding guides (`coding/guides/`)
 
 - One topic per file, snake_case filename prefixed with a two-digit number in the order guides are added (e.g. `01_big_o_notation.md`, `02_arrays_and_hashing.md`). Use the next number after the highest existing one.
 - Approachable tone: plain-English explanation first, then short Python examples.
 - Prefer tables and short bullet lists over long prose. End with a quick-reference cheat sheet when it helps.
 
-## Coding solutions (`coding_solutions/`)
+## Coding solutions (`coding/solutions/`)
 
 Workflow:
 

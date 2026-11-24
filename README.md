@@ -5,17 +5,20 @@ Personal software engineering interview preparation
 
 | Directory | What's in it |
 |---|---|
-| [`coding_guides/`](coding_guides/) | Markdown guides on core concepts |
-| [`coding_solutions/`](coding_solutions/) | My Python solutions, each with time/space complexity and gotchas |
+| [`coding/guides/`](coding/guides/) | Markdown guides on core concepts |
+| [`coding/solutions/`](coding/solutions/) | My Python solutions, each with time/space complexity and gotchas |
 | [`system_design/`](system_design/) | Markdown system design notes |
+| [`apps/`](apps/) | Small study apps (e.g. flashcards) |
 
 ## Coding guides
 
-- [Big O Notation](coding_guides/01_big_o_notation.md)
-- [Memory, Primitives, Numbers & Strings](coding_guides/02_memory_primitives_and_strings.md)
-- [Arrays](coding_guides/03_arrays.md)
-- [Stacks](coding_guides/04_stacks.md)
-- [Hash Tables](coding_guides/05_hash_tables.md)
+- [Big O Notation](coding/guides/01_big_o_notation.md)
+- [Memory, Primitives, Numbers & Strings](coding/guides/02_memory_primitives_and_strings.md)
+- [Arrays](coding/guides/03_arrays.md)
+- [Stacks](coding/guides/04_stacks.md)
+- [Hash Tables](coding/guides/05_hash_tables.md)
+- [Binary Search](coding/guides/06_binary_search.md)
+- [Linked Lists](coding/guides/07_linked_lists.md)
 
 ## Study plan
 
