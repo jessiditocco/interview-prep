@@ -61,6 +61,9 @@ Client                                  Server
 | Speed | Fast, cheap | More CPU-intensive |
 | Best for | **WebSockets** and other persistent connections | HTTP-based approaches like **long polling** |
 
+- **L4 mental model:** as if the client picked a random backend and opened a TCP connection straight to it. Every request in that TCP session hits the same server, which is exactly what persistent connections need.
+- **L7 example:** send `/api/*` to one server pool and web pages to another (API-gateway-like), or pin a user to a server with a cookie. The backend TCP connection is just plumbing for forwarding HTTP, so it is **not** tied to the client's connection.
+
 > Some L7 LBs support WebSockets, but support is spotty. Default answer: **L4 for WebSockets, L7 for HTTP-based approaches.**
 
 ## Hop 1: Server → Client protocols
@@ -87,7 +90,7 @@ setInterval(async () => {
 - **Use when:** you aren't latency sensitive (an update every 2–5s is fine) or the window that needs updates is short.
 - **Interview tips:**
   - Ask whether real-time is actually required. *"I'll start with simple polling so I can focus on X, and we can upgrade if needed."* Check with the interviewer first, in case they want WebSockets.
-  - Justify your poll interval.
+  - Expect the two usual objections: **too slow** or **too inefficient**. Justify why your poll interval is good enough for the product.
   - Reduce overhead with an **HTTP keep-alive longer than the poll interval**, so you set up the TCP connection once instead of on every poll.
 
 ### Long polling (the easy upgrade)
@@ -203,6 +206,8 @@ User ──> L4 LB ──> WebSocket Service ──> Driver Service (stateless)
 
 Browsers connect **directly to each other**. Servers are only used to help them find and reach each other.
 
+**Why it needs helpers:** most clients sit behind **NAT** and don't accept inbound connections, so two peers usually can't just dial each other. STUN and TURN work around that.
+
 | Component | Role |
 |---|---|
 | **Signaling server** | Peers discover each other and exchange connection info (ICE candidates). It is itself a real-time system, usually WebSocket or SSE |
@@ -224,7 +229,11 @@ Browsers connect **directly to each other**. Servers are only used to help them 
 | Native audio/video | NAT/firewall issues, slow connection setup |
 
 - **Use when:** **video/audio calls**, screen sharing, gaming. Also useful to **offload server load** when clients talk to each other a lot. Canva uses it for cursor/presence, and P2P doc editing uses it with **CRDTs**.
-- **Interview tips:** only use it when the reason is obvious. Explain how peers eventually **sync back to a central server**, since almost every design needs to persist something.
+- **Chat example:** connect to the signaling server over a WebSocket to find others in the room, then broadcast messages directly to each peer.
+- **Interview tips:**
+  - Only use it when the reason is obvious: video/audio, or scale that forces clients to talk directly.
+  - Watch for "cute" constraints (e.g. *"must run on a Raspberry Pi"*) that hint at P2P, but tread carefully.
+  - Explain how peers eventually **sync back to a central server**, since almost every design needs to persist something.
 
 ### Choosing a hop 1 protocol
 
@@ -298,7 +307,8 @@ Send:
 | Works well with **heavy per-connection state** | Every server needs routing info |
 | | A server failure loses that connection state |
 
-- **Use when:** each connection carries **expensive server-side state**. Example: **Google Docs**, where a doc's loaded state, pending ops, and collaborators live on one server.
+- **Use when:** each connection carries **expensive server-side state**. Example: **Google Docs**, where a doc's loaded state, pending ops, and collaborators live on one server. That state lives in exactly one place, and scaling only rebuilds it for a small slice of users.
+- **Don't use when:** you're just passing small messages with little state. Use **pub/sub** instead, so state lives in the pub/sub service and endpoint servers stay interchangeable.
 - **Interview tips:** the follow-up is usually *"what happens when you scale?"* Walk through it:
   1. Signal the start of the scaling event and record both old and new assignments.
   2. Gradually disconnect clients and let them reconnect to their new server.
