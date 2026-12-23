@@ -20,7 +20,6 @@ Two big uses:
 Template:
     slow, fast = head, head
     while fast and fast.next:
-        assert slow  # slow trails fast, so it's never None here
         slow = slow.next
         fast = fast.next.next
         # (cycle detection) if slow is fast: ...
@@ -177,7 +176,6 @@ def middle_node(head: ListNode | None) -> ListNode | None:
     slow, fast = head, head
 
     while fast and fast.next:
-        assert slow  # slow trails fast, so it's never None here
         slow = slow.next
         fast = fast.next.next
 
@@ -197,7 +195,6 @@ def first_middle_node(head: ListNode | None) -> ListNode | None:
     slow, fast = head, head.next  # fast starts one ahead
 
     while fast and fast.next:
-        assert slow  # slow trails fast, so it's never None here
         slow = slow.next
         fast = fast.next.next
 
@@ -213,7 +210,6 @@ def has_cycle(head: ListNode | None) -> bool:
     slow, fast = head, head
 
     while fast and fast.next:
-        assert slow  # slow trails fast, so it's never None here
         slow = slow.next
         fast = fast.next.next
         if slow is fast:  # compare nodes, not values
@@ -231,7 +227,6 @@ def cycle_start(head: ListNode | None) -> ListNode | None:
     # Phase 1: find a meeting point inside the cycle.
     slow, fast = head, head
     while fast and fast.next:
-        assert slow  # slow trails fast, so it's never None here
         slow = slow.next
         fast = fast.next.next
         if slow is fast:
@@ -243,7 +238,6 @@ def cycle_start(head: ListNode | None) -> ListNode | None:
     # the cycle start.
     slow2 = head
     while slow is not slow2:
-        assert slow and slow2  # both are inside the cycle
         slow = slow.next
         slow2 = slow2.next
 
@@ -269,25 +263,15 @@ def from_list(values: list[int], cycle_pos: int = -1) -> ListNode | None:
     return dummy.next
 
 
-def value_of(node: ListNode | None) -> int | None:
-    """
-    Return the node's value, or None if there's no node.
-
-        Input: node 3  ->  3
-        Input: None    ->  None
-    """
-    return node.val if node else None
-
-
 if __name__ == "__main__":
-    assert value_of(middle_node(from_list([1, 2, 3, 4, 5]))) == 3
-    assert value_of(middle_node(from_list([1, 2, 3, 4]))) == 3
-    assert value_of(middle_node(from_list([1]))) == 1
+    assert middle_node(from_list([1, 2, 3, 4, 5])).val == 3
+    assert middle_node(from_list([1, 2, 3, 4])).val == 3
+    assert middle_node(from_list([1])).val == 1
     assert middle_node(from_list([])) is None
 
-    assert value_of(first_middle_node(from_list([1, 2, 3, 4, 5]))) == 3
-    assert value_of(first_middle_node(from_list([1, 2, 3, 4]))) == 2
-    assert value_of(first_middle_node(from_list([1]))) == 1
+    assert first_middle_node(from_list([1, 2, 3, 4, 5])).val == 3
+    assert first_middle_node(from_list([1, 2, 3, 4])).val == 2
+    assert first_middle_node(from_list([1])).val == 1
     assert first_middle_node(from_list([])) is None
 
     assert has_cycle(from_list([1, 2, 3, 4], cycle_pos=1)) is True
@@ -296,9 +280,9 @@ if __name__ == "__main__":
     assert has_cycle(from_list([])) is False
 
     looped = from_list([1, 2, 3, 4, 5, 6], cycle_pos=2)
-    assert value_of(cycle_start(looped)) == 3
-    assert value_of(cycle_start(from_list([1, 2], cycle_pos=0))) == 1
-    assert value_of(cycle_start(from_list([1], cycle_pos=0))) == 1
+    assert cycle_start(looped).val == 3
+    assert cycle_start(from_list([1, 2], cycle_pos=0)).val == 1
+    assert cycle_start(from_list([1], cycle_pos=0)).val == 1
     assert cycle_start(from_list([1, 2, 3])) is None
     assert cycle_start(from_list([])) is None
     print("All tests passed")

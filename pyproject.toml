@@ -41,3 +41,5 @@ pythonVersion = "3.13"
 typeCheckingMode = "standard"
 venvPath = "."
 venv = ".venv"
+# Linked list / tree code is full of "might be None" false alarms.
+reportOptionalMemberAccess = false

@@ -55,10 +55,8 @@ def reorder_list(head: ListNode | None) -> None:
         return
 
     # Find the middle; slow ends at the tail of the first half.
-    # slow.next is always set when fast.next is; checking it just tells
-    # Pylance that slow can never become None.
     slow, fast = head, head
-    while fast and fast.next and slow.next:
+    while fast and fast.next:
         slow = slow.next
         fast = fast.next.next
 
@@ -72,11 +70,10 @@ def reorder_list(head: ListNode | None) -> None:
         prev = second
         second = next_node
 
-    # Merge the two halves, alternating nodes.
-    # l1 can't run out before l2 (first half is never shorter); checking
-    # it just tells Pylance that l1 isn't None.
+    # Merge the two halves, alternating nodes. l2 runs out first since
+    # the first half is never shorter.
     l1, l2 = head, prev
-    while l1 and l2:
+    while l2:
         next1, next2 = l1.next, l2.next
         l1.next = l2
         l2.next = next1

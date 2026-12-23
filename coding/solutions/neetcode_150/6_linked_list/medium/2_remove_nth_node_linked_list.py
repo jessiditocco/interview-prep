@@ -61,9 +61,7 @@ def remove_nth_from_end(head: ListNode | None, n: int) -> ListNode | None:
         fast = fast.next
         n -= 1
 
-    # slow.next is always set while fast is; checking it just tells
-    # Pylance that slow can never become None.
-    while fast and slow.next:
+    while fast:
         slow = slow.next
         fast = fast.next
 
