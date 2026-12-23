@@ -128,6 +128,7 @@ class TreeNode:
         self.left = None
         self.right = None
 
+
 def is_leaf(node: TreeNode) -> bool:
     return node.left is None and node.right is None
 ```

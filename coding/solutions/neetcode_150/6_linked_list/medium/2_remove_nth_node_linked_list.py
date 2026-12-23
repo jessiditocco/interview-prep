@@ -38,7 +38,6 @@ Alternatives:
 """
 
 
-
 class ListNode:
     """A node in a singly linked list."""
 
@@ -47,9 +46,7 @@ class ListNode:
         self.next = next_node
 
 
-def remove_nth_from_end(
-    head: ListNode | None, n: int
-) -> ListNode | None:
+def remove_nth_from_end(head: ListNode | None, n: int) -> ListNode | None:
     """
     Remove the nth node from the end of the list and return the head.
 

@@ -33,6 +33,7 @@ Gotchas:
     - Boxes are 3 x 3, not 9 x 9. Key them by (i // 3, j // 3), a tuple.
     - Only check the filled cells. Don't try to solve the board.
 """
+
 from collections import defaultdict
 
 
@@ -54,11 +55,7 @@ def is_valid_sudoku(board: list[list[str]]) -> bool:
                 continue
 
             square = (i // 3, j // 3)
-            if (
-                curr in rows[i]
-                or curr in cols[j]
-                or curr in squares[square]
-            ):
+            if curr in rows[i] or curr in cols[j] or curr in squares[square]:
                 return False
 
             rows[i].add(curr)

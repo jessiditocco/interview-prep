@@ -44,12 +44,14 @@ def binary_search(arr: list[int], target: int) -> int:
         mid = (L + R) // 2
 
         if target > arr[mid]:
-            L = mid + 1       # target is in the right half
+            L = mid + 1  # target is in the right half
         elif target < arr[mid]:
-            R = mid - 1       # target is in the left half
+            R = mid - 1  # target is in the left half
         else:
-            return mid        # found it
-    return -1                 # L passed R: search space is empty
+            return mid  # found it
+    return -1  # L passed R: search space is empty
+
+
 # Time: O(log n)   Space: O(1)
 ```
 
@@ -91,7 +93,7 @@ Usually the problem gives you a function that checks a guess, and you treat it a
 ```python
 def is_correct(n: int) -> int:
     """Return 1 if n is too big, -1 if too small, 0 if correct."""
-    if n > 10:       # hardcoded answer: 10
+    if n > 10:  # hardcoded answer: 10
         return 1
     elif n < 10:
         return -1
@@ -109,12 +111,14 @@ def binary_search_range(low: int, high: int) -> int:
         result = is_correct(mid)
 
         if result > 0:
-            high = mid - 1    # too big → go lower
+            high = mid - 1  # too big → go lower
         elif result < 0:
-            low = mid + 1     # too small → go higher
+            low = mid + 1  # too small → go higher
         else:
             return mid
     return -1
+
+
 # Time: O(log n), n = size of the range   Space: O(1)
 ```
 

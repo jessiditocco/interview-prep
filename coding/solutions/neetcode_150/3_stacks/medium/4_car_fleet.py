@@ -79,10 +79,11 @@ def car_fleet(position: list[int], speed: list[int], target: int) -> int:
 
 if __name__ == "__main__":
     assert car_fleet(position=[1, 4], speed=[3, 2], target=10) == 1
-    assert car_fleet(
-        position=[4, 1, 0, 7], speed=[2, 2, 1, 1], target=10) == 3
+    assert car_fleet(position=[4, 1, 0, 7], speed=[2, 2, 1, 1], target=10) == 3
     assert car_fleet(position=[3], speed=[3], target=10) == 1
-    assert car_fleet(
-        position=[10, 8, 0, 5, 3], speed=[2, 4, 1, 1, 3], target=12) == 3
+    assert (
+        car_fleet(position=[10, 8, 0, 5, 3], speed=[2, 4, 1, 1, 3], target=12)
+        == 3
+    )
     assert car_fleet(position=[0, 2, 4], speed=[4, 2, 1], target=100) == 1
     print("All tests passed")

@@ -53,6 +53,7 @@ Alternatives:
     - Brute force: try k = 1, 2, ... until one works —
       O(p * m) time, O(1) space.
 """
+
 from math import ceil
 
 

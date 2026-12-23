@@ -35,7 +35,9 @@ Mental model: **one big nested JSON / dict**.
         "table1": {
             "row1": {"col1": 1, "col2": "2"},
             "row2": {"col1": 10, "col3": 3.0},  # different columns: fine
-            "row3": {"col4": {"company": "Hello Interview", "city": "Seattle"}},
+            "row3": {
+                "col4": {"company": "Hello Interview", "city": "Seattle"}
+            },
         }
     }
 }

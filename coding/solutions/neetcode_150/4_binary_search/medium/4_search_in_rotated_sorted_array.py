@@ -50,7 +50,6 @@ Alternatives:
 """
 
 
-
 def search(nums: list[int], target: int) -> int:
     """
     Return the index of target in a rotated sorted array, or -1.

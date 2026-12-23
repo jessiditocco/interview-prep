@@ -53,7 +53,6 @@ Alternatives:
 """
 
 
-
 def close_duplicates_brute_force(nums: list[int], k: int) -> bool:
     """
     For each left, check every right within k - 1 steps for a match.

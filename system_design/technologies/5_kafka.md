@@ -166,11 +166,13 @@ Python:
 ```python
 from confluent_kafka import Consumer
 
-consumer = Consumer({
-    "bootstrap.servers": "localhost:9092",
-    "group.id": "my-group",
-    "auto.offset.reset": "earliest",
-})
+consumer = Consumer(
+    {
+        "bootstrap.servers": "localhost:9092",
+        "group.id": "my-group",
+        "auto.offset.reset": "earliest",
+    }
+)
 consumer.subscribe(["my_topic"])
 
 while True:
@@ -282,12 +284,14 @@ Kafka handles its own reliability; your failures happen getting messages **in** 
 **Producer retries** (network blips, broker unavailable, transient errors):
 
 ```python
-producer = Producer({
-    "bootstrap.servers": "localhost:9092",
-    "retries": 5,              # retry up to 5 times
-    "retry.backoff.ms": 100,   # wait 100ms between retries
-    "enable.idempotence": True,
-})
+producer = Producer(
+    {
+        "bootstrap.servers": "localhost:9092",
+        "retries": 5,  # retry up to 5 times
+        "retry.backoff.ms": 100,  # wait 100ms between retries
+        "enable.idempotence": True,
+    }
+)
 ```
 
 - **Always enable idempotence with retries.** If the ack is lost but the write succeeded, the retry would otherwise create a **duplicate**. Idempotent mode lets the broker dedupe it.
@@ -315,11 +319,13 @@ Matters most when using Kafka as a stream.
 | **Partition key** | **Biggest lever.** Even spread = max parallelism. Start your performance discussion here. |
 
 ```python
-producer = Producer({
-    "bootstrap.servers": "localhost:9092",
-    "compression.type": "gzip",
-    "linger.ms": 10,  # wait up to 10ms to fill a batch
-})
+producer = Producer(
+    {
+        "bootstrap.servers": "localhost:9092",
+        "compression.type": "gzip",
+        "linger.ms": 10,  # wait up to 10ms to fill a batch
+    }
+)
 ```
 
 ### Retention policies

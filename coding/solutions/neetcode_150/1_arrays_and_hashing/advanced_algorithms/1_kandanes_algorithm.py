@@ -43,7 +43,6 @@ Alternatives:
 """
 
 
-
 def kandanes_brute_force(nums: list[int]) -> int:
     """O(n^2)."""
     max_sum = nums[0]

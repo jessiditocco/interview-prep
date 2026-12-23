@@ -158,7 +158,6 @@ Space: O(1) — three pointers.
 """
 
 
-
 class ListNode:
     """A node in a singly linked list."""
 
@@ -245,9 +244,7 @@ def cycle_start(head: ListNode | None) -> ListNode | None:
     return slow
 
 
-def from_list(
-    values: list[int], cycle_pos: int = -1
-) -> ListNode | None:
+def from_list(values: list[int], cycle_pos: int = -1) -> ListNode | None:
     """
     Build a linked list and return its head. If cycle_pos >= 0, the tail
     links back to the node at that index.

@@ -44,7 +44,6 @@ Alternatives:
 """
 
 
-
 class ListNode:
     """A node in a singly linked list."""
 
@@ -108,6 +107,7 @@ def to_list(head: ListNode | None) -> list[int]:
 
 
 if __name__ == "__main__":
+
     def merge(a: list[int], b: list[int]) -> list[int]:
         """
         Merge two Python lists via their linked-list forms.

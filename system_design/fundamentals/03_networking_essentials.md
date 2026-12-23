@@ -290,7 +290,7 @@ def call_with_retry(fn, max_attempts: int = 5, base: float = 0.1):
         except TimeoutError:
             if attempt == max_attempts - 1:
                 raise
-            delay = base * (2 ** attempt)
+            delay = base * (2**attempt)
             time.sleep(random.uniform(0, delay))  # jitter
 ```
 

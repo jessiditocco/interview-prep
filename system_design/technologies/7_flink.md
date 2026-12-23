@@ -83,10 +83,11 @@ An operator is a **(potentially) stateful transformation**: one or more input st
 Example: clicks per ad, every 5 minutes (PyFlink):
 
 ```python
-(clicks
-    .key_by(lambda e: e.ad_id)                          # partition by ad
+(
+    clicks.key_by(lambda e: e.ad_id)  # partition by ad
     .window(TumblingEventTimeWindows.of(Time.minutes(5)))  # 5-min buckets
-    .reduce(lambda a, b: ClickEvent(a.ad_id, a.count + b.count)))
+    .reduce(lambda a, b: ClickEvent(a.ad_id, a.count + b.count))
+)
 ```
 
 1. `key_by` partitions clicks by `ad_id` → a keyed stream.
@@ -112,7 +113,8 @@ class ClickCounter(KeyedProcessFunction):
     def open(self, runtime_context):
         # Register state with Flink so it gets checkpointed
         self.count = runtime_context.get_state(
-            ValueStateDescriptor("count", Types.LONG()))
+            ValueStateDescriptor("count", Types.LONG())
+        )
 
     def process_element(self, event, ctx):
         count = (self.count.value() or 0) + 1
@@ -147,9 +149,9 @@ Configured **on the source** via a watermark strategy:
 | **No watermarks** | Don't wait; process as events arrive. |
 
 ```python
-WatermarkStrategy \
-    .for_bounded_out_of_orderness(Duration.of_seconds(10)) \
-    .with_timestamp_assigner(EventTimestampAssigner())
+WatermarkStrategy.for_bounded_out_of_orderness(
+    Duration.of_seconds(10)
+).with_timestamp_assigner(EventTimestampAssigner())
 ```
 
 > **Interview tip:** show you've thought about late data. Mission-critical systems pair bounded out-of-orderness with an **offline true-up / reconciliation batch job** that eventually corrects for very late events (see the Ad Click Aggregator breakdown).
@@ -193,10 +195,11 @@ env = StreamExecutionEnvironment.get_execution_environment()
 clicks = env.from_source(kafka_source, watermark_strategy, "clicks")
 
 # Transformations
-windowed = (clicks
-    .key_by(lambda e: e.user_id)
+windowed = (
+    clicks.key_by(lambda e: e.user_id)
     .window(TumblingEventTimeWindows.of(Time.minutes(5)))
-    .aggregate(ClickAggregator()))
+    .aggregate(ClickAggregator())
+)
 
 # Sink
 windowed.sink_to(elasticsearch_sink)

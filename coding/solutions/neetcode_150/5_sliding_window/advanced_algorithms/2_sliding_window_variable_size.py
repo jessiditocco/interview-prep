@@ -57,7 +57,6 @@ Alternatives:
 """
 
 
-
 def shortest_subarray(nums: list[int], target: int) -> int:
     """
     Return the length of the shortest subarray with sum >= target.

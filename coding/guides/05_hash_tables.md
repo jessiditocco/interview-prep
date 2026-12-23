@@ -184,11 +184,11 @@ class HashMap:
 m = HashMap()
 m.put("bob", 25)
 m.put("cat", 40)
-m.put("bob", 30)   # updates bob
-m.get("bob")       # 30
-m.get("zed")       # None
+m.put("bob", 30)  # updates bob
+m.get("bob")  # 30
+m.get("zed")  # None
 m.remove("cat")
-m.get("cat")       # None
+m.get("cat")  # None
 ```
 
 - `get`, `put` and `remove` usually check only a few slots → `O(1)` average.
@@ -214,8 +214,8 @@ Why? If you used a list as a key and then changed it, its hash would change, and
 
 ```python
 seen = {}
-seen[(1, 2)] = "ok"     # tuple: fine
-seen[[1, 2]] = "nope"   # TypeError: unhashable type: 'list'
+seen[(1, 2)] = "ok"  # tuple: fine
+seen[[1, 2]] = "nope"  # TypeError: unhashable type: 'list'
 
 # Common fix: convert the list to a tuple first
 seen[tuple([1, 2])] = "ok"
@@ -232,13 +232,13 @@ ages = {"amy": 31, "bob": 25}
 ages["cat"] = 40
 
 # Read a key. Raises KeyError if the key is missing.
-ages["amy"]                # 31
+ages["amy"]  # 31
 
 # .get() returns a default instead of raising an error
-ages.get("zed", 0)         # 0
+ages.get("zed", 0)  # 0
 
 # Check whether a key exists
-"bob" in ages              # True
+"bob" in ages  # True
 
 # Remove a key
 del ages["bob"]
@@ -257,11 +257,11 @@ Use a set when you only care whether something is present.
 ```python
 seen = set()
 seen.add(5)
-5 in seen         # True
-seen.remove(5)    # raises KeyError if missing; use .discard(5) to avoid that
+5 in seen  # True
+seen.remove(5)  # raises KeyError if missing; use .discard(5) to avoid that
 
 # Build a set from a list (removes duplicates)
-set([1, 2, 2, 3])   # {1, 2, 3}
+set([1, 2, 2, 3])  # {1, 2, 3}
 ```
 
 ### `Counter`: counting made easy
@@ -270,16 +270,16 @@ set([1, 2, 2, 3])   # {1, 2, 3}
 from collections import Counter
 
 # Counts how many times each item appears
-counts = Counter("hello")    # {'l': 2, 'h': 1, 'e': 1, 'o': 1}
+counts = Counter("hello")  # {'l': 2, 'h': 1, 'e': 1, 'o': 1}
 
 # Missing keys return 0 instead of raising KeyError
-counts["z"]                  # 0
+counts["z"]  # 0
 
 # The n most common items
-counts.most_common(1)        # [('l', 2)]
+counts.most_common(1)  # [('l', 2)]
 
 # Two Counters compare equal if they have the same counts
-Counter("abc") == Counter("cab")   # True
+Counter("abc") == Counter("cab")  # True
 ```
 
 ### `defaultdict`: auto-create missing keys
@@ -289,7 +289,7 @@ from collections import defaultdict
 
 # A missing key is created automatically using list() → []
 groups = defaultdict(list)
-groups["a"].append("apple")    # no need to check whether "a" exists first
+groups["a"].append("apple")  # no need to check whether "a" exists first
 groups["a"].append("avocado")
 # {'a': ['apple', 'avocado']}
 
@@ -328,7 +328,8 @@ def first_repeat(words: list[str]) -> str | None:
         seen.add(w)
     return None
 
-first_repeat(["a", "b", "c", "b"])   # "b"
+
+first_repeat(["a", "b", "c", "b"])  # "b"
 # Time: O(n) instead of O(n²)   Space: O(n)
 ```
 
@@ -342,7 +343,8 @@ def word_counts(words: list[str]) -> dict[str, int]:
         counts[w] = counts.get(w, 0) + 1
     return counts
 
-word_counts(["a", "b", "a"])   # {'a': 2, 'b': 1}
+
+word_counts(["a", "b", "a"])  # {'a': 2, 'b': 1}
 # Time: O(n)   Space: O(k) for k distinct words
 ```
 
@@ -353,11 +355,13 @@ Pick something that items in the same group share, and use it as the key.
 ```python
 from collections import defaultdict
 
+
 def group_by_length(words: list[str]) -> dict[int, list[str]]:
     groups = defaultdict(list)
     for w in words:
         groups[len(w)].append(w)
     return groups
+
 
 group_by_length(["hi", "cat", "yo", "dog"])
 # {2: ['hi', 'yo'], 3: ['cat', 'dog']}
@@ -378,7 +382,10 @@ def has_pair_with_difference(nums: list[int], diff: int) -> bool:
         seen.add(n)
     return False
 
-has_pair_with_difference([5, 1, 9, 3], 4)   # True: at 9, 9 - 4 = 5 is already in seen
+
+has_pair_with_difference(
+    [5, 1, 9, 3], 4
+)  # True: at 9, 9 - 4 = 5 is already in seen
 # Time: O(n)   Space: O(n)
 ```
 

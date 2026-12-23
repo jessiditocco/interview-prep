@@ -44,6 +44,7 @@ Alternatives:
     - Sort each word, then for each word scan all the others for a match.
       O(n^2 * k) time (plus sorting), O(n * k) space.
 """
+
 from collections import defaultdict
 
 
@@ -84,5 +85,6 @@ if __name__ == "__main__":
     assert normalize(group_anagrams(["x"])) == [["x"]]
     assert normalize(group_anagrams([""])) == [[""]]
     assert normalize(group_anagrams(["ab", "ba", "abc"])) == normalize(
-        [["ab", "ba"], ["abc"]])
+        [["ab", "ba"], ["abc"]]
+    )
     print("All tests passed")

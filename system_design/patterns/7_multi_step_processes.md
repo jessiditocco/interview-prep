@@ -419,9 +419,7 @@ class DocumentSigningWorkflow:
                 await workflow.execute_activity(cancel_document, doc_id, ...)
                 return
 
-        await workflow.execute_activity(
-            process_signature, self.signature, ...
-        )
+        await workflow.execute_activity(process_signature, self.signature, ...)
 ```
 
 - Signing service webhook → handler calls the engine API with the **workflow ID** → engine wakes the right execution.

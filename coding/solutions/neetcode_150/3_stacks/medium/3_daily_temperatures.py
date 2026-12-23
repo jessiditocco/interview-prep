@@ -70,8 +70,15 @@ def daily_temperatures(temps: list[int]) -> list[int]:
 
 
 if __name__ == "__main__":
-    assert daily_temperatures(
-        [30, 38, 30, 36, 35, 40, 28]) == [1, 4, 1, 2, 1, 0, 0]
+    assert daily_temperatures([30, 38, 30, 36, 35, 40, 28]) == [
+        1,
+        4,
+        1,
+        2,
+        1,
+        0,
+        0,
+    ]
     assert daily_temperatures([22, 21, 20]) == [0, 0, 0]
     assert daily_temperatures([10, 20, 30]) == [1, 1, 0]
     assert daily_temperatures([30, 30, 31]) == [2, 1, 0]

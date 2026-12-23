@@ -26,15 +26,34 @@ Notes from Hello Interview — Key Technologies — DynamoDB.
 
 ```python
 # users table: same table, different shapes
-{"PersonID": 101, "LastName": "Smith", "FirstName": "Fred",
- "Phone": "555-4321"}
-{"PersonID": 102, "LastName": "Jones", "FirstName": "Mary",
- "Address": {"Street": "123 Main", "City": "Anytown", "State": "OH",
-             "ZIPCode": 12345}}
-{"PersonID": 103, "LastName": "Stephens", "FirstName": "Howard",
- "Address": {"Street": "123 Main", "City": "London",
-             "PostalCode": "ER3 5K8"},
- "FavoriteColor": "Blue"}
+{
+    "PersonID": 101,
+    "LastName": "Smith",
+    "FirstName": "Fred",
+    "Phone": "555-4321",
+}
+{
+    "PersonID": 102,
+    "LastName": "Jones",
+    "FirstName": "Mary",
+    "Address": {
+        "Street": "123 Main",
+        "City": "Anytown",
+        "State": "OH",
+        "ZIPCode": 12345,
+    },
+}
+{
+    "PersonID": 103,
+    "LastName": "Stephens",
+    "FirstName": "Howard",
+    "Address": {
+        "Street": "123 Main",
+        "City": "London",
+        "PostalCode": "ER3 5K8",
+    },
+    "FavoriteColor": "Blue",
+}
 ```
 
 - JSON is only the **transport** format; on-disk storage is proprietary.

@@ -82,18 +82,18 @@ The rule: **set the new node's pointers first, then point the neighbors at it.**
 
 ```python
 new_node = ListNode("purple")
-new_node.prev = tail   # 1. new node points back to old tail
-tail.next = new_node   # 2. old tail points forward to new node
-tail = new_node        # 3. move tail
+new_node.prev = tail  # 1. new node points back to old tail
+tail.next = new_node  # 2. old tail points forward to new node
+tail = new_node  # 3. move tail
 ```
 
 ### Prepend at the head
 
 ```python
 new_node = ListNode("pink")
-new_node.next = head   # 1. new node points forward to old head
-head.prev = new_node   # 2. old head points back to new node
-head = new_node        # 3. move head
+new_node.next = head  # 1. new node points forward to old head
+head.prev = new_node  # 2. old head points back to new node
+head = new_node  # 3. move head
 ```
 
 ### Insert after a node `a` (in the middle)
@@ -102,10 +102,10 @@ Four pointers change: two on the new node, one on each neighbor.
 
 ```python
 b = a.next
-new_node.prev = a      # 1
-new_node.next = b      # 2
-a.next = new_node      # 3
-b.prev = new_node      # 4
+new_node.prev = a  # 1
+new_node.next = b  # 2
+a.next = new_node  # 3
+b.prev = new_node  # 4
 ```
 
 ```
@@ -123,8 +123,8 @@ The big win: **you only need a reference to the node itself.** With a singly lin
 Delete `node`:
 
 ```python
-node.prev.next = node.next   # left neighbor skips over node
-node.next.prev = node.prev   # right neighbor skips back over node
+node.prev.next = node.next  # left neighbor skips over node
+node.next.prev = node.prev  # right neighbor skips back over node
 ```
 
 ```
@@ -144,11 +144,11 @@ def remove(self, node):
     if node.prev:
         node.prev.next = node.next
     else:
-        self.head = node.next     # deleting the head
+        self.head = node.next  # deleting the head
     if node.next:
         node.next.prev = node.prev
     else:
-        self.tail = node.prev     # deleting the tail
+        self.tail = node.prev  # deleting the tail
 ```
 
 ## Dummy (sentinel) nodes: the trick that removes edge cases
@@ -162,8 +162,8 @@ Put a fake node at each end that holds no real data. Real nodes always sit **bet
 ```python
 class DoublyLinkedList:
     def __init__(self):
-        self.head = ListNode(None)   # dummy
-        self.tail = ListNode(None)   # dummy
+        self.head = ListNode(None)  # dummy
+        self.tail = ListNode(None)  # dummy
         self.head.next = self.tail
         self.tail.prev = self.head
 

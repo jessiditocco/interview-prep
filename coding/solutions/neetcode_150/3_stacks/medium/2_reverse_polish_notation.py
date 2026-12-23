@@ -72,9 +72,10 @@ def evaluate_reverse_polish_notation(tokens: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    assert evaluate_reverse_polish_notation(
-        ["1", "2", "+", "3", "*", "4", "-"]
-    ) == 5
+    assert (
+        evaluate_reverse_polish_notation(["1", "2", "+", "3", "*", "4", "-"])
+        == 5
+    )
     assert evaluate_reverse_polish_notation(["2", "1", "+", "3", "*"]) == 9
     assert evaluate_reverse_polish_notation(["4", "13", "5", "/", "+"]) == 6
     assert evaluate_reverse_polish_notation(["-7", "2", "/"]) == -3

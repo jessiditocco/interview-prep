@@ -56,23 +56,23 @@ Negative numbers usually use **two's complement**: flip all the bits, then add 1
 # bin() converts a number to a binary string. "0b" is Python's prefix for binary.
 # Place values double from right to left:  8  4  2  1
 #                                           1  1  0  1  → 8 + 4 + 0 + 1 = 13
-bin(13)          # '0b1101'
+bin(13)  # '0b1101'
 
 # int(string, base) goes the other way: read "1101" as base 2 → regular int.
 # The base can be anything: int("ff", 16) == 255.
-int("1101", 2)   # 13
+int("1101", 2)  # 13
 
 # >> means shift right: moves every bit one place to the right, and the rightmost bit falls off.
 #   1101 (13)  →  110 (6)
 # Each place is now worth half as much, so this divides by 2 and rounds down (13 // 2).
 # >> k divides by 2**k.
-13 >> 1          # 6
+13 >> 1  # 6
 
 # << means shift left: moves every bit one place to the left and fills the empty spot with 0.
 #   1101 (13)  →  11010 (16 + 8 + 2 = 26)
 # Each place is now worth double, so this multiplies by 2.
 # << k multiplies by 2**k, so 1 << k is a quick way to get 2**k.
-13 << 1          # 26
+13 << 1  # 26
 
 # & is bitwise AND: a result bit is 1 only where BOTH numbers have a 1.
 #     1101 (13)
@@ -80,7 +80,7 @@ int("1101", 2)   # 13
 #   = 0001 → 1
 # AND-ing with 1 keeps only the last bit (the ones place). Every other place is even
 # (2, 4, 8, ...), so the last bit alone tells you odd (1) or even (0). Same as n % 2.
-13 & 1           # 1 → odd
+13 & 1  # 1 → odd
 ```
 
 Putting `& 1` and `>>` together counts the 1 bits in a number (NeetCode: *Number of 1 Bits*):
@@ -89,9 +89,10 @@ Putting `& 1` and `>>` together counts the 1 bits in a number (NeetCode: *Number
 def count_ones(n: int) -> int:
     count = 0
     while n:
-        count += n & 1   # is the last bit a 1?
-        n >>= 1          # shift it off and look at the next bit
+        count += n & 1  # is the last bit a 1?
+        n >>= 1  # shift it off and look at the next bit
     return count
+
 
 count_ones(13)  # 3, because 1101 has three 1s
 ```
@@ -101,14 +102,15 @@ count_ones(13)  # 3, because 1101 has three 1s
 Floats use the **IEEE 754** format: a sign, an exponent and a fraction, which is basically scientific notation in binary. Many decimals, like 0.1, can't be stored exactly in binary, just like 1/3 can't be written exactly in decimal (0.333...).
 
 ```python
-0.1 + 0.2          # 0.30000000000000004
-0.1 + 0.2 == 0.3   # False
+0.1 + 0.2  # 0.30000000000000004
+0.1 + 0.2 == 0.3  # False
 ```
 
 **Gotcha:** never compare floats with `==`. Use a tolerance instead:
 
 ```python
 import math
+
 math.isclose(0.1 + 0.2, 0.3)  # True
 ```
 
@@ -133,11 +135,12 @@ That extra bookkeeping is why Python values are bigger than raw primitives:
 
 ```python
 import sys
-sys.getsizeof(0)       # 28 bytes  (a C int is 4 bytes)
+
+sys.getsizeof(0)  # 28 bytes  (a C int is 4 bytes)
 sys.getsizeof(2**100)  # 40 bytes  (grows with the number)
-sys.getsizeof(1.0)     # 24 bytes  (a C double is 8 bytes)
-sys.getsizeof(True)    # 28 bytes
-sys.getsizeof(None)    # 16 bytes
+sys.getsizeof(1.0)  # 24 bytes  (a C double is 8 bytes)
+sys.getsizeof(True)  # 28 bytes
+sys.getsizeof(None)  # 16 bytes
 ```
 
 *(Sizes are from CPython 3.13 and can vary by version.)*
@@ -147,7 +150,7 @@ sys.getsizeof(None)    # 16 bytes
 Python ints have **arbitrary precision**: they grow to use as many bytes as they need.
 
 ```python
-2 ** 100   # 1267650600228229401496703205376, no overflow
+2**100  # 1267650600228229401496703205376, no overflow
 ```
 
 - **Interview gotcha:** if a problem says "assume 32-bit integers", you have to check the bounds yourself (`-2**31 <= x <= 2**31 - 1`). Python won't overflow for you.
@@ -157,9 +160,9 @@ Python ints have **arbitrary precision**: they grow to use as many bytes as they
 
 ```python
 a = [1, 2, 3]
-b = a          # b points to the SAME list
+b = a  # b points to the SAME list
 b.append(4)
-print(a)       # [1, 2, 3, 4]
+print(a)  # [1, 2, 3, 4]
 ```
 
 - `==` checks whether two values are **equal**.
@@ -177,13 +180,13 @@ print(a)       # [1, 2, 3, 4]
 
 ```python
 x = 5
-x += 1   # makes a new int object 6; x now points to it
+x += 1  # makes a new int object 6; x now points to it
 ```
 
 **Gotcha: the shared-list trap.**
 
 ```python
-grid = [[0] * 3] * 3   # 3 references to the SAME inner list!
+grid = [[0] * 3] * 3  # 3 references to the SAME inner list!
 grid[0][0] = 1
 # [[1, 0, 0], [1, 0, 0], [1, 0, 0]]
 
@@ -203,14 +206,14 @@ A computer only stores numbers, so every character is mapped to a number called 
 ```python
 # ord() takes a single character and returns its number (code point).
 # Think "ord" = ordinal: the character's position in the Unicode table.
-ord("A")   # 65
+ord("A")  # 65
 
 # chr() is the reverse: it takes a number and returns the character for it.
 # chr(ord("A")) == "A"
-chr(97)    # 'a'
-"hi".encode("utf-8")    # b'hi'              2 bytes
-"é".encode("utf-8")     # b'\xc3\xa9'        2 bytes
-"😀".encode("utf-8")    # b'\xf0\x9f\x98\x80' 4 bytes
+chr(97)  # 'a'
+"hi".encode("utf-8")  # b'hi'              2 bytes
+"é".encode("utf-8")  # b'\xc3\xa9'        2 bytes
+"😀".encode("utf-8")  # b'\xf0\x9f\x98\x80' 4 bytes
 ```
 
 **Interview trick:** `ord(c) - ord("a")` turns `'a'..'z'` into `0..25`. That's handy for using a fixed-size array of 26 counts instead of a dict.
@@ -257,9 +260,9 @@ result = "".join(parts)
 The same applies when you need to modify characters: convert to a list first, edit it, then join.
 
 ```python
-chars = list(s)      # O(n)
-chars[0] = "X"       # O(1)
-s = "".join(chars)   # O(n)
+chars = list(s)  # O(n)
+chars[0] = "X"  # O(1)
+s = "".join(chars)  # O(n)
 ```
 
 ## Space complexity reminders

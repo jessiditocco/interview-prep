@@ -65,8 +65,8 @@ def total(nums):
 
 ```python
 def sort_then_scan(nums):
-    nums = sorted(nums)          # O(n log n)
-    for x in nums:               # O(n)
+    nums = sorted(nums)  # O(n log n)
+    for x in nums:  # O(n)
         ...
     # O(n log n + n) → O(n log n)
 ```
@@ -86,9 +86,9 @@ Same problem in `O(n)` time by trading space for time:
 
 ```python
 def has_duplicate(nums):
-    seen = set()          # O(n) extra space
+    seen = set()  # O(n) extra space
     for x in nums:
-        if x in seen:     # O(1) average lookup
+        if x in seen:  # O(1) average lookup
             return True
         seen.add(x)
     return False
@@ -115,8 +115,9 @@ Space complexity counts the **extra** memory your algorithm uses as input grows 
 def squares(nums):
     return [x * x for x in nums]  # O(n) space for the new list
 
+
 def sum_in_place(nums):
-    s = 0                          # O(1) space
+    s = 0  # O(1) space
     for x in nums:
         s += x
     return s

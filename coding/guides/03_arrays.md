@@ -113,14 +113,14 @@ counts = [0] * 26
 nums = [10, 20, 30, 40, 50]
 
 # Negative indexes count from the end: -1 is the last item.
-nums[-1]       # 50
-nums[-2]       # 40
+nums[-1]  # 50
+nums[-2]  # 40
 
 # Slicing: [start:stop:step]. stop is NOT included. Makes a copy.
-nums[1:3]      # [20, 30]
-nums[:2]       # [10, 20]   (first 2)
-nums[-2:]      # [40, 50]   (last 2)
-nums[::-1]     # [50, 40, 30, 20, 10]   (reversed copy)
+nums[1:3]  # [20, 30]
+nums[:2]  # [10, 20]   (first 2)
+nums[-2:]  # [40, 50]   (last 2)
+nums[::-1]  # [50, 40, 30, 20, 10]   (reversed copy)
 
 # enumerate gives you the index and the value together.
 for i, n in enumerate(nums):
@@ -163,6 +163,8 @@ def reverse(nums: list[int]) -> None:
         nums[left], nums[right] = nums[right], nums[left]
         left += 1
         right -= 1
+
+
 # Time: O(n)   Space: O(1)
 ```
 
@@ -180,6 +182,8 @@ def remove_value(nums: list[int], val: int) -> int:
             k += 1
     # The first k items are the ones we kept.
     return k
+
+
 # Time: O(n)   Space: O(1)
 ```
 
@@ -249,9 +253,9 @@ def range_sum(prefix: list[int], i: int, j: int) -> int:
     return prefix[j + 1] - prefix[i]
 
 
-prefix = build_prefix([2, 4, 1, 3])   # [0, 2, 6, 7, 10]
-range_sum(prefix, 1, 2)               # 5
-range_sum(prefix, 0, 3)               # 10
+prefix = build_prefix([2, 4, 1, 3])  # [0, 2, 6, 7, 10]
+range_sum(prefix, 1, 2)  # 5
+range_sum(prefix, 0, 3)  # 10
 # Build: O(n) once.   Each range_sum: O(1).
 ```
 

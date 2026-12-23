@@ -137,9 +137,9 @@ def watch_user(user: str) -> None:
 
     @zk.DataWatch(f"/chat-app/users/{user}")
     def on_change(data, stat):
-        if data is None:                 # znode deleted: user offline
+        if data is None:  # znode deleted: user offline
             routing_table.pop(user, None)
-            return False                 # stop watching
+            return False  # stop watching
         routing_table[user] = data.decode()
         return True
 

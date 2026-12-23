@@ -73,11 +73,11 @@ In interviews you don't need a `Stack` class. A plain `list` already does everyt
 
 ```python
 stack = []
-stack.append(1)   # [1]
-stack.append(2)   # [1, 2]
-stack[-1]         # 2   (peek)
-stack.pop()       # 2   → [1]
-if not stack:     # check before popping or peeking
+stack.append(1)  # [1]
+stack.append(2)  # [1, 2]
+stack[-1]  # 2   (peek)
+stack.pop()  # 2   → [1]
+if not stack:  # check before popping or peeking
     ...
 ```
 
@@ -114,6 +114,8 @@ def is_valid(s: str) -> bool:
             stack.append(ch)
     # Anything left over was never closed.
     return not stack
+
+
 # Time: O(n)   Space: O(n)
 ```
 

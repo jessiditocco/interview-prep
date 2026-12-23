@@ -38,7 +38,7 @@ node3 = ListNode("green")
 
 node1.next = node2
 node2.next = node3
-node3.next = None   # already None by default; it marks the end
+node3.next = None  # already None by default; it marks the end
 ```
 
 ```
@@ -106,8 +106,8 @@ Inserting is `O(1)` because nothing shifts. You only change a couple of pointers
 
 ```python
 new_node = ListNode("purple")
-tail.next = new_node   # 1. old tail points to the new node
-tail = new_node        # 2. move tail to the new node
+tail.next = new_node  # 1. old tail points to the new node
+tail = new_node  # 2. move tail to the new node
 ```
 
 ```
