@@ -1,0 +1,43 @@
+[project]
+name = "interview-prep"
+version = "0.1.0"
+description = "Personal software engineering interview prep knowledge base."
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["ruff", "pyright"]
+
+# Not an installable package, just a folder of scripts.
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 79
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors (incl. E501 line length)
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes: unused imports/variables, undefined names
+    "I",    # import sorting
+    "UP",   # modern syntax, e.g. `X | None` over `Optional[X]`
+    "B",    # bugbear: likely bugs
+    "SIM",  # simplifications
+    "N",    # pep8 naming
+    "D100", # missing module docstring
+    "D101", # missing class docstring
+    "D103", # missing function docstring
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Solution files start with a number, so they aren't valid module names.
+"coding/solutions/**" = ["N999"]
+
+[tool.pyright]
+include = ["coding", "apps"]
+pythonVersion = "3.13"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"

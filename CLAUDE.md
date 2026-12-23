@@ -17,6 +17,16 @@ Personal software engineering interview prep knowledge base. Built up step by st
 - Code examples and solutions are in Python.
 - Don't overwrite or restructure existing files unless explicitly asked.
 
+## Tooling
+
+Configured in `pyproject.toml`; dev tools installed into `.venv` with `uv sync`.
+
+- Lint: `uv run ruff check .` (add `--fix` for auto-fixes)
+- Format: `uv run ruff format .`
+- Type check: `uv run pyright`
+- Use modern typing: `X | None`, `list[int]`. No `Optional`/`List` imports.
+- New or edited Python files should pass all three cleanly.
+
 ## Coding guides (`coding/guides/`)
 
 - One topic per file, snake_case filename prefixed with a two-digit number in the order guides are added (e.g. `01_big_o_notation.md`, `02_arrays_and_hashing.md`). Use the next number after the highest existing one.
