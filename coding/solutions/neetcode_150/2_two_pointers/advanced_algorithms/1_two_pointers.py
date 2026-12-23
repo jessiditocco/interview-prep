@@ -107,7 +107,6 @@ Space: O(1) — just two pointers.
     vs. hash map (Two Sum on unsorted input): O(n) time, O(n) space.
     vs. brute force (every pair): O(n^2) time, O(1) space.
 """
-from typing import List
 
 
 def is_valid_palindrome(s: str) -> bool:
@@ -135,7 +134,7 @@ def is_valid_palindrome(s: str) -> bool:
     return True
 
 
-def two_sum_sorted(nums: List[int], target: int) -> List[int]:
+def two_sum_sorted(nums: list[int], target: int) -> list[int]:
     """
     Return the indices of the two numbers in sorted nums that sum to target.
 

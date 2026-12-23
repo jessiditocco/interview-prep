@@ -49,10 +49,9 @@ Alternatives:
       then binary search the correct half — O(log n) time, O(1) space.
 """
 
-from typing import List
 
 
-def search(nums: List[int], target: int) -> int:
+def search(nums: list[int], target: int) -> int:
     """
     Return the index of target in a rotated sorted array, or -1.
 

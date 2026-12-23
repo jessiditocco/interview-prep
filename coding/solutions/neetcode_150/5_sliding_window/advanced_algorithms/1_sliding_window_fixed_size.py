@@ -52,10 +52,9 @@ Alternatives:
       O(n * k) time (O(n^2) worst case when k ~ n), O(1) space.
 """
 
-from typing import List
 
 
-def close_duplicates_brute_force(nums: List[int], k: int) -> bool:
+def close_duplicates_brute_force(nums: list[int], k: int) -> bool:
     """
     For each left, check every right within k - 1 steps for a match.
 
@@ -68,7 +67,7 @@ def close_duplicates_brute_force(nums: List[int], k: int) -> bool:
     return False
 
 
-def close_duplicates(nums: List[int], k: int) -> bool:
+def close_duplicates(nums: list[int], k: int) -> bool:
     """
     Slide a window of size k, tracking its elements in a set.
 

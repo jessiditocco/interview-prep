@@ -46,10 +46,9 @@ Alternatives:
     - bisect.bisect_left(nums, target), then check the index —
       O(log n) time, O(1) space.
 """
-from typing import List
 
 
-def binary_search(nums: List[int], target: int) -> int:
+def binary_search(nums: list[int], target: int) -> int:
     """
     Return the index of target in sorted nums, or -1 if it's missing.
 

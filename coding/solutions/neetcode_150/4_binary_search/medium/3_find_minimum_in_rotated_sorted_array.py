@@ -50,10 +50,9 @@ Gotchas:
 Alternatives:
     - Linear scan / min(nums) — O(n) time, O(1) space.
 """
-from typing import List
 
 
-def find_min(nums: List[int]) -> int:
+def find_min(nums: list[int]) -> int:
     """
     Return the minimum of a rotated sorted array of unique values.
 

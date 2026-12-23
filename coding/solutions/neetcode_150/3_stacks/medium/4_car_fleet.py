@@ -58,17 +58,16 @@ Alternatives:
     - Same idea without a stack: track only the last fleet's time and
       a counter — O(n log n) time, O(n) space for the sort.
 """
-from typing import List
 
 
-def car_fleet(position: List[int], speed: List[int], target: int) -> int:
+def car_fleet(position: list[int], speed: list[int], target: int) -> int:
     """
     Return how many car fleets arrive at the target.
 
         Input: position=[4, 1, 0, 7], speed=[2, 2, 1, 1], target=10  ->  3
     """
     cars = sorted(zip(position, speed), reverse=True)
-    stack: List[float] = []  # arrival time of each fleet
+    stack: list[float] = []  # arrival time of each fleet
 
     for pos, spd in cars:
         time = (target - pos) / spd

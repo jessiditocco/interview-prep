@@ -56,10 +56,9 @@ Alternatives:
     - Prefix sums + binary search — O(n log n) time, O(n) space.
 """
 
-from typing import List
 
 
-def shortest_subarray(nums: List[int], target: int) -> int:
+def shortest_subarray(nums: list[int], target: int) -> int:
     """
     Return the length of the shortest subarray with sum >= target.
 

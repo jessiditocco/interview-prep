@@ -37,7 +37,6 @@ Alternatives:
       and skip the next node — O(n) time, O(1) space.
 """
 
-from typing import Optional
 
 
 class ListNode:
@@ -49,8 +48,8 @@ class ListNode:
 
 
 def remove_nth_from_end(
-    head: Optional[ListNode], n: int
-) -> Optional[ListNode]:
+    head: ListNode | None, n: int
+) -> ListNode | None:
     """
     Remove the nth node from the end of the list and return the head.
 
@@ -78,7 +77,7 @@ def remove_nth_from_end(
     return dummy.next
 
 
-def from_list(values: list[int]) -> Optional[ListNode]:
+def from_list(values: list[int]) -> ListNode | None:
     """
     Build a linked list from a Python list and return its head.
 
@@ -92,7 +91,7 @@ def from_list(values: list[int]) -> Optional[ListNode]:
     return dummy.next
 
 
-def to_list(head: Optional[ListNode]) -> list[int]:
+def to_list(head: ListNode | None) -> list[int]:
     """
     Convert a linked list to a Python list of values.
 

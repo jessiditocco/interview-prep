@@ -42,10 +42,9 @@ Alternatives:
       keeping a running sum and tracking the max — O(n^2) time, O(1) space.
 """
 
-from typing import List
 
 
-def kandanes_brute_force(nums: List[int]) -> int:
+def kandanes_brute_force(nums: list[int]) -> int:
     """O(n^2)."""
     max_sum = nums[0]
 
@@ -57,7 +56,7 @@ def kandanes_brute_force(nums: List[int]) -> int:
     return max_sum
 
 
-def kandanes_algorithm_two_pointer(nums: List[int]) -> int:
+def kandanes_algorithm_two_pointer(nums: list[int]) -> int:
     """O(n).
 
     This is kind of the 2 pointer approach.

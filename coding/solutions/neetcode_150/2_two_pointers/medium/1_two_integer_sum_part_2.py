@@ -59,10 +59,9 @@ Alternatives:
     - Brute force: for each number, scan the rest for its complement.
       O(n^2) time, O(1) space.
 """
-from typing import List
 
 
-def two_integer_sum_two_pointer(numbers: List[int], target: int) -> List[int]:
+def two_integer_sum_two_pointer(numbers: list[int], target: int) -> list[int]:
     """
     Return the 1-indexed positions of the two numbers that sum to target.
 

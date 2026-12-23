@@ -36,10 +36,9 @@ Alternatives:
     - Brute force: try every pair (i, j) with j > i and track the max
       area — O(n^2) time, O(1) space.
 """
-from typing import List
 
 
-def container_with_most_water(heights: List[int]) -> int:
+def container_with_most_water(heights: list[int]) -> int:
     """
     Return the most water any two bars can hold.
 

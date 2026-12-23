@@ -56,17 +56,16 @@ Alternatives:
       O(n log k) time, O(n + k) space. Good when k is much smaller than n.
 """
 from collections import Counter
-from typing import List
 
 
-def top_k_frequent_elements(nums: List[int], k: int) -> List[int]:
+def top_k_frequent_elements(nums: list[int], k: int) -> list[int]:
     """
     Return the k most frequent numbers in nums, in any order.
 
         Input: nums = [1, 2, 2, 3, 3, 3], k = 2  ->  [3, 2]
     """
     counts = Counter(nums)
-    buckets: List[List[int]] = [[] for _ in range(len(nums) + 1)]
+    buckets: list[list[int]] = [[] for _ in range(len(nums) + 1)]
 
     for num, count in counts.items():
         buckets[count].append(num)

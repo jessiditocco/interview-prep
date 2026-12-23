@@ -43,10 +43,9 @@ Alternatives:
       it when there's a gap and skip duplicates (don't reset on them).
       O(n log n) time, O(1) or O(n) space depending on the sort.
 """
-from typing import List
 
 
-def longest_consecutive_sequence(nums: List[int]) -> int:
+def longest_consecutive_sequence(nums: list[int]) -> int:
     """
     Return the length of the longest run of consecutive numbers in nums.
 

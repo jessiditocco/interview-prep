@@ -44,10 +44,9 @@ Gotchas:
       like "-11" start with '-' but are numbers, so compare the whole
       token, not just its first character.
 """
-from typing import List
 
 
-def evaluate_reverse_polish_notation(tokens: List[str]) -> int:
+def evaluate_reverse_polish_notation(tokens: list[str]) -> int:
     """
     Evaluate an expression in Reverse Polish Notation.
 

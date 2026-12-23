@@ -43,7 +43,6 @@ Alternatives:
       the call stack.
 """
 
-from typing import Optional
 
 
 class ListNode:
@@ -55,8 +54,8 @@ class ListNode:
 
 
 def merge_two_lists(
-    list1: Optional[ListNode], list2: Optional[ListNode]
-) -> Optional[ListNode]:
+    list1: ListNode | None, list2: ListNode | None
+) -> ListNode | None:
     """
     Merge two sorted linked lists and return the head of the result.
 
@@ -81,7 +80,7 @@ def merge_two_lists(
     return dummy.next
 
 
-def from_list(values: list[int]) -> Optional[ListNode]:
+def from_list(values: list[int]) -> ListNode | None:
     """
     Build a linked list from a Python list and return its head.
 
@@ -95,7 +94,7 @@ def from_list(values: list[int]) -> Optional[ListNode]:
     return dummy.next
 
 
-def to_list(head: Optional[ListNode]) -> list[int]:
+def to_list(head: ListNode | None) -> list[int]:
     """
     Convert a linked list to a Python list of values.
 

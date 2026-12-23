@@ -38,10 +38,9 @@ Gotchas:
     - Empty strings encode to "0#" and decode back to "".
     - An empty list encodes to "" and decodes back to [].
 """
-from typing import List
 
 
-def encode(strs: List[str]) -> str:
+def encode(strs: list[str]) -> str:
     """
     Encode a list of strings as "<length>#<string>" for each string.
 
@@ -55,7 +54,7 @@ def encode(strs: List[str]) -> str:
     return "".join(parts)
 
 
-def decode(s: str) -> List[str]:
+def decode(s: str) -> list[str]:
     """
     Decode a string made by encode() back into the list of strings.
 

@@ -54,10 +54,9 @@ Alternatives:
       O(p * m) time, O(1) space.
 """
 from math import ceil
-from typing import List
 
 
-def get_total_time(k: int, piles: List[int]) -> int:
+def get_total_time(k: int, piles: list[int]) -> int:
     """
     Return the hours needed to eat every pile at rate k.
 
@@ -69,7 +68,7 @@ def get_total_time(k: int, piles: List[int]) -> int:
     return hours
 
 
-def koko_eating_bananas(piles: List[int], h: int) -> int:
+def koko_eating_bananas(piles: list[int], h: int) -> int:
     """
     Brute force: try each rate from 1 up and return the first that works.
     O(p * m) time, where p = len(piles) and m = max(piles).
@@ -86,7 +85,7 @@ def koko_eating_bananas(piles: List[int], h: int) -> int:
     return max_bananas
 
 
-def koko_eating_bananas_optimized(piles: List[int], h: int) -> int:
+def koko_eating_bananas_optimized(piles: list[int], h: int) -> int:
     """
     Binary search the smallest rate k in [1, max(piles)] that works.
     O(p * log m) time, where p = len(piles) and m = max(piles).

@@ -54,10 +54,9 @@ Alternatives:
       after it are positive too, so nothing can sum to 0. Same Big O,
       just faster in practice.
 """
-from typing import List
 
 
-def three_sum(nums: List[int]) -> List[List[int]]:
+def three_sum(nums: list[int]) -> list[list[int]]:
     """
     Return all unique triplets in nums that sum to 0.
 

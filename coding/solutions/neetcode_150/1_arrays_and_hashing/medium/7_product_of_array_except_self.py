@@ -59,10 +59,9 @@ Alternatives:
 
       O(n) time, O(1) extra space (output not counted).
 """
-from typing import List
 
 
-def product_except_self(nums: List[int]) -> List[int]:
+def product_except_self(nums: list[int]) -> list[int]:
     """
     Return the product of every number except nums[i], for each i.
 
@@ -85,7 +84,7 @@ def product_except_self(nums: List[int]) -> List[int]:
     return res
 
 
-def product_except_self_constant_space(nums: List[int]) -> List[int]:
+def product_except_self_constant_space(nums: list[int]) -> list[int]:
     """
     Same as product_except_self, but with O(1) extra space: res holds the
     prefixes, and a running postfix number replaces the postfix array.

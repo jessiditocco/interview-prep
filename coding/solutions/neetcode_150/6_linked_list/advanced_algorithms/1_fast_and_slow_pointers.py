@@ -157,7 +157,6 @@ Time:  O(n) — phase 1 is O(n) as above; phase 2 walks at most L + k.
 Space: O(1) — three pointers.
 """
 
-from typing import Optional
 
 
 class ListNode:
@@ -168,7 +167,7 @@ class ListNode:
         self.next = next_node
 
 
-def middle_node(head: Optional[ListNode]) -> Optional[ListNode]:
+def middle_node(head: ListNode | None) -> ListNode | None:
     """
     Return the middle node (the second middle for even-length lists).
 
@@ -184,7 +183,7 @@ def middle_node(head: Optional[ListNode]) -> Optional[ListNode]:
     return slow
 
 
-def first_middle_node(head: Optional[ListNode]) -> Optional[ListNode]:
+def first_middle_node(head: ListNode | None) -> ListNode | None:
     """
     Return the middle node (the first middle for even-length lists).
 
@@ -203,7 +202,7 @@ def first_middle_node(head: Optional[ListNode]) -> Optional[ListNode]:
     return slow
 
 
-def has_cycle(head: Optional[ListNode]) -> bool:
+def has_cycle(head: ListNode | None) -> bool:
     """
     Return True if the linked list contains a cycle.
 
@@ -220,7 +219,7 @@ def has_cycle(head: Optional[ListNode]) -> bool:
     return False
 
 
-def cycle_start(head: Optional[ListNode]) -> Optional[ListNode]:
+def cycle_start(head: ListNode | None) -> ListNode | None:
     """
     Return the node where the cycle begins, or None if there's no cycle.
 
@@ -248,7 +247,7 @@ def cycle_start(head: Optional[ListNode]) -> Optional[ListNode]:
 
 def from_list(
     values: list[int], cycle_pos: int = -1
-) -> Optional[ListNode]:
+) -> ListNode | None:
     """
     Build a linked list and return its head. If cycle_pos >= 0, the tail
     links back to the node at that index.

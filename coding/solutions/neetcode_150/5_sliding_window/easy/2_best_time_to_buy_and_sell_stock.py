@@ -47,10 +47,9 @@ Alternatives:
       same idea, O(n) time, O(1) space.
 """
 
-from typing import List
 
 
-def best_time_to_buy_and_sell_stock(prices: List[int]) -> int:
+def best_time_to_buy_and_sell_stock(prices: list[int]) -> int:
     """
     Return the max profit from one buy followed by one later sell.
 

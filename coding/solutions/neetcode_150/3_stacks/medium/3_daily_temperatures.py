@@ -49,17 +49,16 @@ Alternatives:
     - Brute force: for each day, scan forward for the first warmer
       day — O(n^2) time, O(1) extra space.
 """
-from typing import List, Tuple
 
 
-def daily_temperatures(temps: List[int]) -> List[int]:
+def daily_temperatures(temps: list[int]) -> list[int]:
     """
     Return how many days each day waits for a warmer temperature.
 
         Input: [30, 38, 30, 36, 35, 40, 28]  ->  [1, 4, 1, 2, 1, 0, 0]
     """
     res = [0] * len(temps)
-    stack: List[Tuple[int, int]] = []  # (temp, index), decreasing temps
+    stack: list[tuple[int, int]] = []  # (temp, index), decreasing temps
 
     for i, temp in enumerate(temps):
         while stack and temp > stack[-1][0]:

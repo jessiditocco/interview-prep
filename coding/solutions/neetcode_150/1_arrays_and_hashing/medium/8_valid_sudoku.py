@@ -34,10 +34,9 @@ Gotchas:
     - Only check the filled cells. Don't try to solve the board.
 """
 from collections import defaultdict
-from typing import List
 
 
-def is_valid_sudoku(board: List[List[str]]) -> bool:
+def is_valid_sudoku(board: list[list[str]]) -> bool:
     """
     Return True if no row, column, or 3 x 3 box has a repeated digit.
 

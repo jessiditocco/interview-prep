@@ -37,7 +37,6 @@ Alternatives:
       head.next = None — O(n) time, O(n) space for the call stack.
 """
 
-from typing import Optional
 
 
 class ListNode:
@@ -48,7 +47,7 @@ class ListNode:
         self.next = next_node
 
 
-def reverse_list(head: Optional[ListNode]) -> Optional[ListNode]:
+def reverse_list(head: ListNode | None) -> ListNode | None:
     """
     Reverse a linked list in place and return the new head.
 
@@ -66,7 +65,7 @@ def reverse_list(head: Optional[ListNode]) -> Optional[ListNode]:
     return prev
 
 
-def from_list(values: list[int]) -> Optional[ListNode]:
+def from_list(values: list[int]) -> ListNode | None:
     """
     Build a linked list from a Python list and return its head.
 
@@ -80,7 +79,7 @@ def from_list(values: list[int]) -> Optional[ListNode]:
     return dummy.next
 
 
-def to_list(head: Optional[ListNode]) -> list[int]:
+def to_list(head: ListNode | None) -> list[int]:
     """
     Convert a linked list to a Python list of values.
 

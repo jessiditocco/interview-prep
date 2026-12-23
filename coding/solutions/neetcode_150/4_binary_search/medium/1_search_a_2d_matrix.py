@@ -49,10 +49,9 @@ Alternatives:
     - Treat the matrix as one flat sorted array of length m * n and map
       index i to matrix[i // n][i % n] — O(log(m * n)) time, O(1) space.
 """
-from typing import List
 
 
-def search_matrix(matrix: List[List[int]], target: int) -> bool:
+def search_matrix(matrix: list[list[int]], target: int) -> bool:
     """
     Return True if target is in the row-wise sorted matrix.
 

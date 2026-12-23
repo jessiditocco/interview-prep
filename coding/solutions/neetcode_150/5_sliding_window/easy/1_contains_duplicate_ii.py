@@ -49,10 +49,9 @@ Alternatives:
     - Brute force: compare each pair within distance k —
       O(n * k) time, O(1) space.
 """
-from typing import List
 
 
-def contains_nearby_duplicate(nums: List[int], k: int) -> bool:
+def contains_nearby_duplicate(nums: list[int], k: int) -> bool:
     """
     Return True if two equal values sit at most k indices apart.
 
