@@ -10,7 +10,7 @@ valid BST is accepted, since there can be several ways to insert.
     root = [5, 3, 6, None, 4, None, 10, None, None, 7], val = 9
         ->  [5, 3, 6, None, 4, None, 10, None, None, 7, None, None, 9]
 
-Approach (recursive, add as a leaf):
+Approach 1 (recursive, add as a leaf):
     Search down the tree like a normal BST search until we hit an empty
     spot (None), then put the new node there.
         - node is None    ->  return TreeNode(val); this is the spot
@@ -32,18 +32,27 @@ Approach (recursive, add as a leaf):
         9     6 < 9    go left
         None  -        return TreeNode(6), becomes 9's left child
 
-Time:  O(h) — one node per level; h is the tree's height. That's
-       O(log n) for a balanced tree, but O(n) for a skewed one.
-Space: O(h) — recursion call stack.
+Approach 2 (iterative, walk to the parent then attach):
+    Same search, but with a curr pointer instead of recursion. At each
+    node, check whether the child we'd move to is empty:
+        - empty   ->  attach TreeNode(val) there and return root
+        - not     ->  move curr down to that child and keep going
+    Better space than recursion: no call stack, just one pointer.
+
+Time:  O(h) — both approaches visit one node per level; h is the
+       tree's height. That's O(log n) for a balanced tree, but O(n)
+       for a skewed one.
+Space: O(h) recursive (call stack), O(1) iterative (one pointer).
 
 Gotchas:
     - Empty tree: return the new node as the root.
     - Return the root, not the new node. Every call returns the node
       it was given (except the None case).
     - Use `root is None` or `not root`, not `root == None`.
-
-Alternatives:
-    - Iterative walk to the parent, then attach — O(h) time, O(1) space.
+    - Iterative: the empty-tree check must return early, since there's
+      no parent to attach the new node to.
+    - Iterative: attach to the child pointer (curr.left / curr.right)
+      before moving; once curr is None you've lost the parent.
 """
 
 from collections import deque
@@ -77,6 +86,29 @@ def insert_into_bst(root: TreeNode | None, val: int) -> TreeNode:
     elif val < root.val:
         root.left = insert_into_bst(root.left, val)
     return root
+
+
+def insert_into_bst_iterative(root: TreeNode | None, val: int) -> TreeNode:
+    """
+    Insert val into a BST as a new leaf, iteratively, and return the root.
+
+        Input: [5, 3, 9, 1, 4], val = 6  ->  [5, 3, 9, 1, 4, 6]
+    """
+    if not root:
+        return TreeNode(val)
+
+    curr = root
+    while True:
+        if val > curr.val:
+            if not curr.right:
+                curr.right = TreeNode(val)
+                return root
+            curr = curr.right
+        else:
+            if not curr.left:
+                curr.left = TreeNode(val)
+                return root
+            curr = curr.left
 
 
 def from_list(values: list[int | None]) -> TreeNode | None:
@@ -128,25 +160,26 @@ def to_list(root: TreeNode | None) -> list[int | None]:
 
 
 if __name__ == "__main__":
-    tree = from_list([5, 3, 9, 1, 4])
-    assert to_list(insert_into_bst(tree, 6)) == [5, 3, 9, 1, 4, 6]
+    for insert in (insert_into_bst, insert_into_bst_iterative):
+        tree = from_list([5, 3, 9, 1, 4])
+        assert to_list(insert(tree, 6)) == [5, 3, 9, 1, 4, 6]
 
-    tree = from_list([5, 3, 6, None, 4, None, 10, None, None, 7])
-    assert to_list(insert_into_bst(tree, 9)) == [
-        5,
-        3,
-        6,
-        None,
-        4,
-        None,
-        10,
-        None,
-        None,
-        7,
-        None,
-        None,
-        9,
-    ]
+        tree = from_list([5, 3, 6, None, 4, None, 10, None, None, 7])
+        assert to_list(insert(tree, 9)) == [
+            5,
+            3,
+            6,
+            None,
+            4,
+            None,
+            10,
+            None,
+            None,
+            7,
+            None,
+            None,
+            9,
+        ]
 
-    assert to_list(insert_into_bst(None, 1)) == [1]
+        assert to_list(insert(None, 1)) == [1]
     print("All tests passed")
